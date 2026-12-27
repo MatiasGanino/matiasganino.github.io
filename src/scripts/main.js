@@ -37,6 +37,17 @@ todos.addEventListener('click', () => {
 });
 filas.forEach((f) => f.addEventListener('toggle', () => (todos.textContent = hayCerradas() ? 'abrir todos' : 'cerrar todos')));
 
+// ---------- Dónde está el mouse: en 2015 la onda sale de ahí, y hoy es la luz que recorre las cajas ----------
+const anotarMouse = (epoca, evento, cuales) => document.addEventListener(evento, (e) => {
+  const caja = root.dataset.epoca === epoca && e.target.closest?.(cuales);
+  if (!caja) return;
+  const r = caja.getBoundingClientRect();
+  caja.style.setProperty('--x', `${e.clientX - r.left}px`);
+  caja.style.setProperty('--y', `${e.clientY - r.top}px`);
+});
+anotarMouse('2015', 'pointerdown', 'a, button, summary');
+anotarMouse('hoy', 'pointermove', '.fila, .hago > div, section');
+
 // ---------- Contador de visitas (las de este navegador) ----------
 try {
   const visitas = Number(localStorage.getItem('visitas')) + 1;

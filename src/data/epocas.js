@@ -11,6 +11,8 @@ import css2004 from '../styles/epocas/2004.css?url';
 import css2007 from '../styles/epocas/2007.css?url';
 import css2011 from '../styles/epocas/2011.css?url';
 import css2013 from '../styles/epocas/2013.css?url';
+import css2015 from '../styles/epocas/2015.css?url';
+import cssHoy from '../styles/epocas/hoy.css?url';
 
 export const inicial = '2004';
 
@@ -63,5 +65,19 @@ export const epocas = [
     tecnica: 'Color pleno y letra fina',
     texto: 'La reacción a lo anterior: afuera sombras, degradés y texturas. Quedaron los colores plenos, los íconos simples, la letra finita y los botones que son solo un borde.',
     fuente: { titulo: 'Nielsen Norman Group, «Flat Design»', url: 'https://www.nngroup.com/articles/flat-design/' },
+  },
+  {
+    id: '2015', anio: 2015, css: css2015, teclas: 'papel', color: '#303f9f',
+    nombre: 'Material',
+    tecnica: 'Papel y tinta digitales',
+    texto: 'Google devolvió la profundidad: hojas de papel apiladas, con una sombra que dice cuál está más arriba, y un botón redondo que flota por encima de todas.',
+    fuente: { titulo: 'Google, Material Design en la app del I/O 2014', url: 'https://android-developers.googleblog.com/2014/08/material-design-in-2014-google-io-app.html' },
+  },
+  {
+    id: 'hoy', anio: new Date().getFullYear(), css: cssHoy, teclas: 'vidrio', color: '#f4f5fa', noche: '#07080d',
+    nombre: 'Hoy',
+    tecnica: 'Vidrio, degradés y modo oscuro',
+    texto: 'Cajas redondeadas de distintos tamaños (el «bento»), vidrio esmerilado y títulos enormes. También es lo que le sale a una IA cuando nadie le pide otra cosa.',
+    fuente: { titulo: 'freeCodeCamp, «Bento Grids in Web Design»', url: 'https://www.freecodecamp.org/news/bento-grids-in-web-design/' },
   },
 ];

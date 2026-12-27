@@ -13,6 +13,7 @@
     "astro": "astro"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.0",
     "@fontsource/comic-neue": "^6.0.0",
     "@fontsource/fredoka": "^6.0.0",
     "@fontsource/lato": "^6.0.0",

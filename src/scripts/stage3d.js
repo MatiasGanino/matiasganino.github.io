@@ -4,10 +4,11 @@ import * as THREE from 'three';
 import brillo from './teclas/brillo.js';
 import flash from './teclas/flash.js';
 import gif from './teclas/gif.js';
-import { plano } from './teclas/laminas.js';
+import { papel, plano } from './teclas/laminas.js';
 import mesa from './teclas/mesa.js';
+import vidrio from './teclas/vidrio.js';
 
-const ACABADOS = { gif, flash, brillo, mesa, plano };
+const ACABADOS = { gif, flash, brillo, mesa, plano, papel, vidrio };
 
 // pixel: en los acabados pixelados, cuántos px de pantalla mide cada píxel del dibujo
 export function createStage(canvas, { acabado = 'gif', reduced = false, pixel } = {}) {
@@ -66,16 +67,17 @@ export function createStage(canvas, { acabado = 'gif', reduced = false, pixel } 
   const rayo = new THREE.Raycaster();
   const tocada = () => {
     rayo.setFromCamera(new THREE.Vector2(puntero.enX, puntero.enY), actual.camara);
-    let pieza = rayo.intersectObjects(actual.grupo.children)[0]?.object;
-    while (pieza && pieza.parent !== actual.grupo) pieza = pieza.parent;
-    return pieza;
+    const [toque] = rayo.intersectObjects(actual.grupo.children);
+    let tecla = toque?.object;
+    while (tecla && tecla.parent !== actual.grupo) tecla = tecla.parent;
+    return { tecla, uv: toque?.uv };
   };
   canvas.addEventListener('pointerdown', (e) => {
     seguir(e);
-    const tecla = tocada();
-    if (tecla) actual.apretar(tecla, segundos);
+    const { tecla, uv } = tocada();
+    if (tecla) actual.apretar(tecla, segundos, uv);
   });
-  canvas.addEventListener('pointermove', () => (canvas.style.cursor = tocada() ? 'pointer' : ''));
+  canvas.addEventListener('pointermove', () => (canvas.style.cursor = tocada().tecla ? 'pointer' : ''));
 
   let visible = true;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);

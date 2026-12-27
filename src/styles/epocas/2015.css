@@ -1,0 +1,185 @@
+/* 2015, Material: hojas de papel digital apiladas. La sombra dice qué tan arriba está cada una, los colores son planos y
+   vivos, y al tocar algo sale una onda desde el dedo. Medidas, colores y sombras, los de Material Design Lite, de Google. */
+@import '@fontsource/roboto/latin-400.css';
+@import '@fontsource/roboto/latin-500.css';
+@import '../siluetas.css';
+
+:root {
+  --indigo: #3f51b5;
+  --rosa: #ff4081;
+  --rosa-osc: #c2185b;
+  --2dp: 0 2px 2px 0 rgba(0, 0, 0, .14), 0 3px 1px -2px rgba(0, 0, 0, .2), 0 1px 5px 0 rgba(0, 0, 0, .12);
+  --4dp: 0 4px 5px 0 rgba(0, 0, 0, .14), 0 1px 10px 0 rgba(0, 0, 0, .12), 0 2px 4px -1px rgba(0, 0, 0, .2);
+  --6dp: 0 6px 10px 0 rgba(0, 0, 0, .14), 0 1px 18px 0 rgba(0, 0, 0, .12), 0 3px 5px -1px rgba(0, 0, 0, .2);
+  --8dp: 0 8px 10px 1px rgba(0, 0, 0, .14), 0 3px 14px 2px rgba(0, 0, 0, .12), 0 5px 5px -3px rgba(0, 0, 0, .2);
+  --curva: cubic-bezier(.4, 0, .2, 1);
+  --lado: max(16px, (100% - 1040px) / 2);
+}
+html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+body { margin: 0; background: #eee; color: rgba(0, 0, 0, .87); font: 14px/24px Roboto, Helvetica, Arial, sans-serif; }
+p, ul, dl, dd, table, h1, h2, h3 { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: var(--rosa-osc); font-weight: 500; text-decoration: none; }
+a:hover { text-decoration: underline; }
+b { font-weight: 500; }
+:focus-visible { outline: 2px solid var(--rosa); outline-offset: 2px; }
+.bajar__trazo, .grilla__cab, .menu__tema, .fila__dibujo { display: none; }
+
+/* La onda: al apretar arranca chiquita donde tocó el dedo (--x, --y los pone main.js) y al soltar crece y se apaga */
+.menu a, .fila summary, .textual, .bajar .dibujo { position: relative; overflow: hidden; }
+:is(.menu a, .fila summary, .textual, .bajar .dibujo)::after { content: ''; position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: 900px; height: 900px; margin: -450px; border-radius: 50%; background: currentColor; opacity: 0; transition: transform .55s var(--curva), opacity .75s linear; pointer-events: none; }
+:is(.menu a, .fila summary, .textual, .bajar a):active::after, .bajar a:active .dibujo::after { transform: scale(0); opacity: .26; transition: none; }
+
+/* ---------- Encabezado: papeles de color cortados en ángulo ---------- */
+.cartel { position: relative; height: 308px; padding: 62px var(--lado) 0; overflow: hidden; background: var(--indigo); color: #fff; }
+.cartel::before, .cartel::after { content: ''; position: absolute; width: 1100px; height: 1100px; box-shadow: var(--8dp); }
+.cartel::before { left: 46%; top: -330px; rotate: 28deg; background: #303f9f; }
+.cartel::after { left: 78%; top: -560px; rotate: -34deg; background: #5c6bc0; }
+.cartel__texto, .cartel__teclas { z-index: 1; }
+.cartel__texto { position: relative; max-width: 440px; }
+.cartel h1 { font-size: 45px; font-weight: 400; line-height: 48px; }
+.cartel__roles { margin-top: 12px; font-size: 20px; line-height: 28px; text-wrap: balance; }
+.cartel__bajada { margin-top: 8px; font-size: 16px; line-height: 24px; color: rgba(255, 255, 255, .87); }
+.cartel__teclas { position: absolute; right: calc(var(--lado) - 14px); top: 6px; width: 580px; height: 288px; }
+
+/* Las solapas, que quedan pegadas arriba */
+.menu { position: sticky; z-index: 4; top: 0; display: flex; padding: 0 calc(var(--lado) - 16px); background: var(--indigo); box-shadow: var(--4dp); }
+.menu a { padding: 0 24px; color: #fff; line-height: 48px; text-transform: uppercase; }
+.menu a:hover { text-decoration: none; }
+.menu a::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--rosa); transform: scaleX(0); transition: transform .25s var(--curva); }
+.menu a:hover::before, .menu a:focus-visible::before { transform: none; }
+.menu a:focus-visible { outline: none; background: rgba(255, 255, 255, .16); }
+
+/* ---------- Tarjetas ---------- */
+.cuerpo { display: grid; grid-template: "columna datos" auto "columna lateral" 1fr / minmax(0, 1fr) 316px; gap: 24px; padding: 24px var(--lado) 0; }
+.columna { grid-area: columna; }
+.lateral { grid-area: lateral; }
+section, .caja--datos { border-radius: 2px; background: #fff; box-shadow: var(--2dp); }
+section { padding: 24px; }
+section + section { margin-top: 24px; }
+h2 { margin-bottom: 16px; font-size: 24px; font-weight: 400; line-height: 32px; }
+
+.caja--datos { grid-area: datos; position: relative; padding: 16px 0 8px; }
+.estado { display: flex; align-items: center; gap: 16px; padding: 0 16px 14px; border-bottom: 1px solid rgba(0, 0, 0, .12); line-height: 20px; }
+.estado .dibujo, .hago .dibujo, .fila summary .dibujo { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--c, var(--indigo)); color: #fff; font-size: 24px; }
+.estado > span:last-child { max-width: 176px; }
+.estado b { font-size: 16px; }
+.estado i { font-style: normal; color: #757575; }
+.datos { padding-top: 8px; font-size: 16px; }
+.datos li { display: flex; align-items: center; gap: 32px; min-height: 48px; padding: 0 24px; }
+.datos .dibujo { color: #757575; font-size: 24px; }
+/* El botón redondo que flota, montado en el borde de las solapas, con su cartelito al lado */
+.bajar { position: absolute; z-index: 5; right: 16px; top: -52px; }
+.bajar a { display: flex; align-items: center; height: 56px; padding-right: 72px; color: rgba(0, 0, 0, .7); font-size: 13px; line-height: 24px; white-space: nowrap; }
+.bajar a::before { content: ''; position: absolute; z-index: -1; left: -10px; right: 62px; top: 15px; height: 26px; border-radius: 2px; background: #fafafa; box-shadow: var(--2dp); }
+.bajar a:hover { text-decoration: none; }
+.bajar .dibujo { position: absolute; right: 0; top: 0; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: var(--rosa); box-shadow: var(--6dp); color: #fff; font-size: 24px; animation: aparecer .3s .35s cubic-bezier(0, 0, .2, 1) backwards; transition: box-shadow .2s; }
+.bajar a:hover .dibujo { box-shadow: var(--8dp), 0 0 0 1px rgba(255, 64, 129, .2); }
+@keyframes aparecer { from { transform: scale(0); } }
+
+.perfil { font-size: 16px; line-height: 28px; }
+.perfil s { color: #757575; }
+.hago { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 24px; }
+.hago > div { position: relative; padding-left: 56px; }
+.hago .dibujo { position: absolute; left: 0; top: 4px; }
+.hago > div:nth-child(2) { --c: #00796b; }
+.hago > div:nth-child(3) { --c: #e91e63; }
+.hago > div:nth-child(4) { --c: #e65100; }
+.hago dt { font-size: 16px; }
+.hago dd { color: #616161; line-height: 20px; }
+
+/* ---------- Proyectos: paneles que se despliegan y se separan de los demás ---------- */
+#proyectos { padding: 8px 0 0; background: none; box-shadow: none; }
+#proyectos h2 { padding-left: 24px; }
+.fila { --c: var(--indigo); background: #fff; box-shadow: var(--2dp); transition: margin .25s var(--curva); }
+.fila + .fila { border-top: 1px solid #e0e0e0; }
+.fila:first-of-type { border-radius: 2px 2px 0 0; }
+.fila:last-of-type { border-radius: 0 0 2px 2px; }
+.fila[open] { margin: 16px 0; border-radius: 2px; border-top: 0; box-shadow: var(--4dp); }
+.fila[open] + .fila { border-top: 0; }
+.fila:nth-of-type(1) { --c: #6d4c41; }
+.fila:nth-of-type(2) { --c: #00796b; }
+.fila:nth-of-type(3) { --c: #e91e63; }
+.fila:nth-of-type(4) { --c: #7b1fa2; }
+.fila:nth-of-type(6) { --c: #1976d2; }
+.fila summary { display: grid; grid-template: "icono nombre tipo para" 24px "icono cliente tipo para" 20px / 40px 1fr auto 56px; align-items: center; gap: 0 16px; padding: 12px 56px 14px 24px; list-style: none; cursor: pointer; }
+.fila summary::-webkit-details-marker { display: none; }
+.fila summary:hover { background: #f5f5f5; }
+.fila summary .dibujo { grid-area: icono; }
+.fila summary::before { content: ''; position: absolute; right: 26px; top: 29px; width: 8px; height: 8px; border: solid #757575; border-width: 0 2px 2px 0; rotate: 45deg; transition: rotate .25s var(--curva), translate .25s var(--curva); }
+.fila[open] summary::before { rotate: -135deg; translate: 0 4px; }
+.fila h3 { grid-area: nombre; font-size: 16px; font-weight: 400; }
+.fila__cliente { grid-area: cliente; color: #616161; line-height: 20px; }
+.fila__tipo { grid-area: tipo; color: #616161; }
+.fila__tipo i { font-style: normal; }
+.fila__para { grid-area: para; color: #616161; text-align: right; }
+.fila__detalle { padding: 4px 56px 24px 80px; animation: bajar .25s var(--curva); }
+@keyframes bajar { from { opacity: 0; transform: translateY(-8px); } }
+.fila__detalle ul { margin: 8px 0; }
+.fila__detalle li { position: relative; padding-left: 20px; color: #424242; }
+.fila__detalle li::before { content: ''; position: absolute; left: 2px; top: 9px; width: 6px; height: 6px; border-radius: 50%; background: var(--c); }
+.fila__stack { color: #616161; }
+.grilla__pie { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; padding: 0 8px 0 24px; color: #616161; }
+.textual { height: 36px; padding: 0 16px; border: 0; border-radius: 2px; background: none; color: var(--indigo); font: 500 14px/36px Roboto, Helvetica, Arial, sans-serif; text-transform: uppercase; cursor: pointer; }
+.textual:hover { background: rgba(158, 158, 158, .2); }
+
+/* ---------- Números y etiquetas ---------- */
+.lateral .caja:first-child { background: #00796b; color: #fff; }
+.numeros { border-spacing: 0; }
+.numeros th { min-width: 44px; padding: 4px 16px 4px 0; font-size: 45px; font-weight: 400; line-height: 48px; text-align: left; }
+.numeros td { font-size: 16px; }
+#stack h2 { margin-bottom: 0; }
+#stack h3 { margin: 14px 0 6px; color: #616161; font-size: 14px; font-weight: 500; line-height: 20px; }
+.b88s { display: flex; flex-wrap: wrap; gap: 8px; }
+.b88 { height: 32px; padding: 0 12px; border-radius: 16px; background: #dedede; font-size: 13px; line-height: 32px; }
+.b88 svg { display: none; }
+
+/* ---------- Estudios y contacto ---------- */
+.abajo { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; padding: 24px var(--lado) 48px; }
+.abajo section { margin: 0; }
+.ficha { width: 100%; border-collapse: collapse; }
+.ficha th, .ficha td { padding: 12px 0; border-top: 1px solid rgba(0, 0, 0, .12); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.ficha tr:first-child > * { border-top: 0; }
+.ficha th { width: 112px; padding-right: 16px; color: #616161; font-weight: 400; overflow-wrap: normal; }
+#contacto th { width: 88px; }
+#contacto .textual { margin: -6px 0; }
+
+.pie { display: flex; flex-wrap: wrap; gap: 0 32px; padding: 24px var(--lado); background: #424242; color: #bdbdbd; }
+.pie a { color: #fff; }
+
+@media (max-width: 1000px) {
+  .cartel__texto { max-width: 360px; }
+  .cartel__teclas { right: 0; width: calc(100% - 390px); }
+}
+@media (max-width: 840px) {
+  .cuerpo { grid-template: "datos" "columna" "lateral" / minmax(0, 1fr); }
+  .fila summary { grid-template: "icono nombre tipo" auto "icono cliente para" auto / 40px 1fr auto; }
+  .fila__para { text-align: right; }
+}
+@media (max-width: 640px) {
+  :root { --lado: 16px; }
+  .cartel { height: auto; padding: 28px 16px 0; }
+  .cartel::before { left: 30%; top: 60px; }
+  .cartel::after { left: 74%; top: -900px; }
+  .cartel__texto { max-width: none; }
+  .cartel h1 { font-size: 40px; line-height: 44px; }
+  .cartel__teclas { position: relative; display: block; width: calc(100% + 32px); height: 196px; margin: 4px -16px 0; }
+  .menu { padding: 0; overflow-x: auto; scrollbar-width: none; }
+  .menu a { flex: 1 0 auto; padding: 0 5px; font-size: 12px; text-align: center; }
+  .cuerpo, .abajo { gap: 16px; padding: 44px 8px 0; }
+  .abajo { grid-template-columns: minmax(0, 1fr); padding: 16px 8px 24px; }
+  /* Acá se monta en el borde de la tarjeta, para no tapar las solapas */
+  .bajar { top: -28px; right: 12px; }
+  section { padding: 20px 16px; }
+  section + section { margin-top: 16px; }
+  #proyectos h2 { padding-left: 16px; }
+  .hago { grid-template-columns: 1fr; }
+  .fila summary { grid-template: "icono nombre" auto "icono cliente" auto "icono tipo" auto / 40px 1fr; padding: 12px 48px 14px 16px; }
+  .fila__para { display: none; }
+  .fila__detalle { padding: 0 16px 20px 72px; }
+  .pie { flex-direction: column; gap: 4px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
