@@ -1,15 +1,18 @@
 # CV — Matías Ganino
 
-Sitio personal con animaciones.
+Sitio personal, con aire de página de principios de los 2000: Verdana, bordes de un píxel, links azules y dibujos en pixel art.
 
 - **[Astro](https://astro.build)**: sitio estático, sin frameworks de UI.
-- **[GSAP](https://gsap.com) + ScrollTrigger**: animaciones con el scroll (texto que se pinta, contadores, línea de tiempo) y el selector de proyectos: chips que cambian la tarjeta grande.
-- **[Lenis](https://lenis.darkroom.engineering)**: scroll suave.
-- **[Three.js](https://threejs.org)**: teclas 3D flotantes en el hero, que siguen al mouse y se dispersan al scrollear.
+- **[Three.js](https://threejs.org)**: las teclas 3D del encabezado. Se dibujan en baja resolución y con pocos colores, como un GIF, siguen al mouse y se pueden apretar.
+- Lo demás es HTML, CSS y un poco de JavaScript. Sin JavaScript se lee todo igual.
 
 ## Editar el contenido
 
 Todo el texto del CV está en [`src/data/cv.js`](src/data/cv.js). De ahí salen el sitio y el CV en PDF.
+
+- **Dibujos**: están en [`src/data/dibujos.js`](src/data/dibujos.js), píxel por píxel, como grillas de letras. Cada proyecto y cada especialidad elige el suyo con `dibujo`.
+- **Botoncitos de tecnologías**: una tecnología nueva en `stack` sale con un botón gris. Para darle estilo propio, se agrega en [`src/data/botones.js`](src/data/botones.js) y en [`src/styles/botones.css`](src/styles/botones.css).
+- **Estado**: el "Disponible" al lado del nombre es `estado`, en `cv.js`.
 
 ## CV en PDF
 

@@ -2,6 +2,7 @@
 // Imagen de vista previa (1200×627) para LinkedIn y redes. No es una página para visitar:
 // se captura a public/og.jpg con Chrome headless (ver README).
 import { cv } from '../data/cv.js';
+import Pixel from '../components/Pixel.astro';
 
 const dominio = cv.web.replace(/^https?:\/\//, '');
 ---
@@ -12,64 +13,39 @@ const dominio = cv.web.replace(/^https?:\/\//, '');
     <meta charset="utf-8" />
     <meta name="robots" content="noindex" />
     <title>Vista previa — {cv.nombre}</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
       * { box-sizing: border-box; margin: 0; }
       html, body { width: 1200px; height: 627px; overflow: hidden; }
       body {
         position: relative;
-        font-family: 'Poppins', sans-serif;
-        color: #f4f6fb;
-        background:
-          radial-gradient(circle at 78% 45%, rgba(91, 140, 255, 0.28), transparent 46%),
-          linear-gradient(135deg, #23336a 0%, #101a3d 100%);
+        font-family: Verdana, 'DejaVu Sans', sans-serif;
+        color: #fff;
+        /* sin la trama del sitio: en la miniatura no se ve y pesa 50 KB más */
+        background: #23336a;
       }
-      .copy {
-        position: absolute;
-        inset: 0 auto 0 0;
-        width: 640px;
-        padding: 72px 0 64px 76px;
-        display: flex;
-        flex-direction: column;
-      }
-      .chip {
-        align-self: flex-start;
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 9px 18px;
-        border-radius: 999px;
-        background: rgba(244, 246, 251, 0.1);
-        border: 1px solid rgba(244, 246, 251, 0.18);
-        font-size: 17px;
-        font-weight: 500;
-        color: #ccd4ef;
-      }
-      .chip i { width: 10px; height: 10px; border-radius: 50%; background: #2fbf71; box-shadow: 0 0 0 4px rgba(47, 191, 113, 0.25); }
-      h1 { margin-top: 34px; font-size: 104px; line-height: 0.92; letter-spacing: -0.05em; font-weight: 700; }
-      .roles { margin-top: 26px; font-size: 23px; font-weight: 500; color: #ccd4ef; }
-      .roles span { white-space: nowrap; }
-      .roles b { font-weight: 500; color: #8f9bc4; margin: 0 8px; }
-      .web { margin-top: auto; display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 600; }
-      .web span { width: 34px; height: 3px; border-radius: 3px; background: #5b8cff; }
-      canvas { position: absolute; top: 0; right: -30px; width: 640px; height: 627px; }
+      h1 { position: absolute; left: 64px; top: 78px; font: bold 128px/0.98 Georgia, 'Times New Roman', serif; letter-spacing: -3px; text-shadow: 5px 5px 0 #101a3d; }
+      h1 span { display: block; }
+      .roles { position: absolute; left: 68px; top: 366px; font-size: 27px; font-weight: bold; line-height: 1.42; color: #f5b841; }
+      .roles span { display: block; }
+      canvas { position: absolute; top: 12px; right: -24px; width: 690px; height: 510px; image-rendering: pixelated; }
+      .pie { position: absolute; inset: auto 0 0; height: 96px; padding: 0 64px 0 68px; display: flex; align-items: center; justify-content: space-between; background: #101a3d; font-size: 27px; font-weight: bold; }
+      .pie div { display: flex; gap: 20px; }
+      .pie :global(svg) { filter: drop-shadow(2px 0 #8f9bc4) drop-shadow(-2px 0 #8f9bc4) drop-shadow(0 2px #8f9bc4) drop-shadow(0 -2px #8f9bc4); }
     </style>
   </head>
   <body>
+    <h1>{cv.nombre.split(' ').map((w) => <span>{w}</span>)}</h1>
+    <p class="roles">{cv.roles.map((r) => <span>{r}</span>)}</p>
     <canvas aria-hidden="true"></canvas>
-    <div class="copy">
-      <p class="chip"><i></i>{cv.disponibilidad}</p>
-      <h1>{cv.nombre.split(' ').map((w) => <span style="display:block">{w}</span>)}</h1>
-      <p class="roles">{cv.roles.map((r, i) => <>{i > 0 && <b>/</b>}<span>{r}</span></>)}</p>
-      <p class="web"><span></span>{dominio}</p>
+    <div class="pie">
+      <span>{dominio}</span>
+      <div>{cv.proyectos.map((p) => <Pixel nombre={p.dibujo} escala={2} />)}</div>
     </div>
     <script>
       import { createStage } from '../scripts/stage3d.js';
 
-      // Mismas teclas 3D del hero, con la iluminación del modo oscuro para el fondo azul
-      document.fonts.ready.then(() => createStage(document.querySelector('canvas'), { dark: true }));
+      // Las mismas teclas del encabezado, con el píxel más grande para que se note en la miniatura
+      createStage(document.querySelector('canvas'), { reduced: true, pixel: 3 });
     </script>
   </body>
 </html>

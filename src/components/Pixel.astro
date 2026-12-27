@@ -1,0 +1,20 @@
+---
+// Pasa un dibujo de dibujos.js a SVG: un <path> por color, juntando los píxeles seguidos en una sola tira.
+import { colores, dibujos } from '../data/dibujos.js';
+
+const { nombre, escala = 1, ...resto } = Astro.props;
+const filas = dibujos[nombre].trim().split('\n');
+const ancho = filas[0].length;
+const alto = filas.length;
+
+const trazos = {};
+filas.forEach((fila, y) => {
+  for (const { 0: tira, 1: color, index: x } of fila.matchAll(/([^.])\1*/g)) {
+    trazos[color] = `${trazos[color] ?? ''}M${x} ${y}h${tira.length}v1h-${tira.length}z`;
+  }
+});
+---
+
+<svg {...resto} width={ancho * escala} height={alto * escala} viewBox={`0 0 ${ancho} ${alto}`} shape-rendering="crispEdges" aria-hidden="true">
+  {Object.entries(trazos).map(([color, d]) => <path fill={colores[color]} d={d} />)}
+</svg>

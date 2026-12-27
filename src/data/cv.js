@@ -4,6 +4,7 @@ export const cv = {
   iniciales: 'MG',
   roles: ['Desarrollador Full Stack', 'Analista DBA', 'QA Tester'],
   bajada: 'Construyo y mantengo sistemas web y móviles en producción, del modelo de datos al deploy.',
+  estado: 'Disponible', // Al lado del nombre en el recuadro de contacto del sitio, como en el MSN
   disponibilidad: 'Abierto a nuevas oportunidades',
   ubicacion: 'CABA, Argentina',
   email: 'mati.ganino@gmail.com',
@@ -55,10 +56,11 @@ export const cv = {
     },
   ],
 
-  // tipo: 'Desde cero' | 'Migración' | 'Mantenimiento' · dispositivo: 'movil' | 'web' (define el dibujo de la tarjeta)
-  // url: opcional, solo para sitios públicos; aparece como link en la tarjeta y en el PDF.
-  // freelance: opcional; lo marca con su etiqueta para separarlo del trabajo en relación de dependencia.
-  // color: 'muni' | 'apps' | 'empleos' | 'recafe'; los proyectos del mismo grupo comparten el color de la tarjeta.
+  // tipo: 'Desde cero' | 'Migración' | 'Mantenimiento' · dispositivo: 'movil' | 'web'
+  // url: opcional, solo para sitios públicos; aparece como link en el proyecto y en el PDF.
+  // freelance: opcional; lo aclara al lado del tipo para separarlo del trabajo en relación de dependencia.
+  // dibujo: el ícono en pixel art, de src/data/dibujos.js.
+  // color: 'muni' | 'apps' | 'empleos' | 'recafe'; el fondo del dibujo. Los proyectos del mismo grupo lo comparten.
   // hice: lo que hiciste en el proyecto. Los dos primeros también salen en el CV en PDF: van primero los más fuertes.
   proyectos: [
     {
@@ -66,6 +68,7 @@ export const cv = {
       cliente: 'Cafetería en Agronomía, CABA',
       tipo: 'Desde cero',
       color: 'recafe',
+      dibujo: 'taza',
       freelance: true,
       dispositivo: 'web',
       url: 'https://www.recafe.com.ar',
@@ -82,6 +85,7 @@ export const cv = {
       cliente: 'UNSAM · publicada en Google Play y App Store',
       tipo: 'Desde cero',
       color: 'apps',
+      dibujo: 'juegos',
       dispositivo: 'movil',
       descripcion:
         'App de entrenamiento cognitivo con 10 juegos para ejercitar la mente.',
@@ -98,6 +102,7 @@ export const cv = {
       cliente: 'UNSAM · publicada en Google Play',
       tipo: 'Desde cero',
       color: 'apps',
+      dibujo: 'pastillas',
       dispositivo: 'movil',
       descripcion: 'App de recordatorio de medicamentos que organiza el tratamiento del paciente en un solo lugar.',
       hice: [
@@ -112,6 +117,7 @@ export const cv = {
       cliente: 'Escuela de Ciencia y Tecnología · UNSAM',
       tipo: 'Desde cero',
       color: 'empleos',
+      dibujo: 'avisos',
       dispositivo: 'web',
       descripcion: 'Bolsa de trabajo que conecta a estudiantes y graduados de la ECyT con ofertas laborales.',
       hice: [
@@ -126,6 +132,7 @@ export const cv = {
       cliente: 'Municipalidad de General San Martín',
       tipo: 'Migración',
       color: 'muni',
+      dibujo: 'turno',
       dispositivo: 'web',
       descripcion:
         'Sistema de turnos del municipio: backoffice donde cada sede atiende su cola por puesto, y formulario público donde los vecinos sacan y anulan turnos.',
@@ -142,6 +149,7 @@ export const cv = {
       cliente: 'Municipalidad de General San Martín',
       tipo: 'Migración',
       color: 'muni',
+      dibujo: 'planilla',
       dispositivo: 'web',
       descripcion:
         'Sistema de los programas sociales del municipio: los vecinos se inscriben desde un formulario público y el backoffice gestiona destinatarios, beneficios, sedes y presupuesto.',
@@ -162,7 +170,7 @@ export const cv = {
     { titulo: 'Bachillerato en Economía y Administración', lugar: 'Instituto Parroquial Nuestra Señora de la Unidad', periodo: '2013 — 2017' },
   ],
 
-  // Las dos primeras filas forman la marquesina de arriba del sitio; las otras, la de abajo.
+  // En el sitio cada una es un botoncito de 88 x 31; el diseño de cada botón está en botones.js y botones.css.
   habilidades: [
     { grupo: 'Lenguajes', items: ['Java', 'Go', 'TypeScript', 'JavaScript', 'SQL', 'HTML', 'CSS'] },
     { grupo: 'Frameworks', items: ['Spring Boot', 'Angular', 'React', 'React Native', 'Expo', 'Astro', 'JHipster', 'JSF / PrimeFaces', 'Apache Wicket'] },
@@ -173,11 +181,12 @@ export const cv = {
   // Ejemplo: [{ idioma: 'Inglés', nivel: 'Intermedio (lectura técnica)' }]. Vacío = no se muestra.
   idiomas: [{ idioma: 'Inglés', nivel: 'Intermedio' }],
 
+  // dibujo: ícono de src/data/dibujos.js
   especialidades: [
-    { titulo: 'Full stack', texto: 'Del modelo de datos al frontend y el deploy, en web y en móvil.' },
-    { titulo: 'Bases de datos', texto: 'Optimización de consultas y análisis de rendimiento en PostgreSQL y MySQL.' },
-    { titulo: 'Calidad (QA)', texto: 'Pruebas funcionales y de regresión antes de cada versión.' },
-    { titulo: 'Modernización', texto: 'Migración de sistemas legados a tecnologías actuales, sin perder datos ni funcionalidad.' },
+    { titulo: 'Full stack', dibujo: 'ventana', texto: 'Del modelo de datos al frontend y el deploy, en web y en móvil.' },
+    { titulo: 'Bases de datos', dibujo: 'cilindro', texto: 'Optimización de consultas y análisis de rendimiento en PostgreSQL y MySQL.' },
+    { titulo: 'Calidad (QA)', dibujo: 'vaquita', texto: 'Pruebas funcionales y de regresión antes de cada versión.' },
+    { titulo: 'Modernización', dibujo: 'disquete', texto: 'Migración de sistemas legados a tecnologías actuales, sin perder datos ni funcionalidad.' },
   ],
 
   competencias: [
