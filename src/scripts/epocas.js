@@ -78,39 +78,47 @@ function acomodar() {
 // Si no se movió desde el cambio anterior sigue valiendo lo anotado: así, pasando varias épocas seguidas, no se corre
 const main = document.querySelector('main');
 const cartel = document.querySelector('.cartel');
+const proyectos = document.querySelector('#proyectos');
 const bloques = [...filas, ...$$('section', main)]; // primero los proyectos, que son más precisos que su sección
+const px = (el, propiedad) => parseFloat(getComputedStyle(el)[propiedad]) || 0;
 let lectura = null;
 function medir() {
   // Quién se desplaza: en 2001 no es la página sino el panel del medio
   const caja = getComputedStyle(main).overflowY === 'auto' ? main : document.scrollingElement;
-  const menu = parseFloat(getComputedStyle(caja).scrollPaddingTop) || 0; // en algunas épocas queda fijo arriba
-  const arriba = (caja === main ? main.getBoundingClientRect().top : 0) + menu;
-  return { caja, resto: caja.scrollHeight - caja.clientHeight, arriba, alto: caja.clientHeight - menu };
+  // "arriba" es donde queda una sección al tocarla en el menú, que en algunas épocas está fijo
+  const aire = px(caja, 'scrollPaddingTop') + px(proyectos, 'scrollMarginTop');
+  const arriba = (caja === main ? main.getBoundingClientRect().top : 0) + aire;
+  return { caja, resto: caja.scrollHeight - caja.clientHeight, arriba, alto: caja.clientHeight - aire };
 }
 function anotarLugar() {
   const { caja, resto, arriba, alto } = medir();
   const y = caja.scrollTop;
   if (lectura && lectura.ancho === innerWidth && Math.abs(y - lectura.quedo) < 3) return;
   lectura = { epoca: root.dataset.epoca, ancho: innerWidth };
-  // En las puntas se queda en la punta. Mientras se ve media cabecera, se está al principio
-  const alFinal = y > resto - 60;
-  if (alFinal || y < Math.max(60, caja === main ? 0 : cartel.offsetHeight / 2)) {
-    Object.assign(lectura, { alFinal, margen: alFinal ? resto - y : y });
-    return;
-  }
-  // Manda lo primero que empieza en la mitad de arriba; si no, lo que cruza el renglón que se está leyendo; si no, lo más
-  // cercano. Lo que en algunas épocas va al costado cuenta solo cuando en la columna principal no hay nada de eso
+  const anotar = (bloque, r, parte) => Object.assign(lectura, { bloque, parte, altura: (r.top + parte * r.height - arriba) / alto });
+
+  // Mientras se ve media cabecera, se está al principio
+  if (y < Math.max(60, caja === main ? 0 : cartel.offsetHeight / 2)) { lectura.margen = y; return; }
+  // La sección que eligió en el menú, si sigue a la vista (las últimas a veces no llegan arriba: se acaba la página)
+  const elegida = bloques.find((b) => b.id && `#${b.id}` === location.hash);
+  const e = elegida?.getBoundingClientRect();
+  if (e && e.top > arriba - 12 && e.top < arriba + alto * 0.75) { anotar(elegida, e, 0); return; }
+  if (y > resto - 60) { Object.assign(lectura, { alFinal: true, margen: resto - y }); return; }
+
+  // Si no, lo primero que empieza en la mitad de arriba; si no, lo que cruza el renglón que se está leyendo; si no, lo más
+  // cercano. Lo que en esta época va al costado cuenta solo cuando en la columna principal no hay nada de eso
   const renglon = arriba + alto * 0.4;
+  const columna = proyectos.getBoundingClientRect();
   let menor = Infinity;
   bloques.forEach((bloque) => {
     const r = bloque.getBoundingClientRect();
     const empieza = r.top > arriba - 12 && r.top < arriba + alto / 2;
     const lejos = Math.max(r.top - renglon, renglon - r.bottom, 0);
-    const puntos = (empieza ? (r.top - arriba) / alto : lejos ? 2 + lejos / alto : 1) + (bloque.closest('.lateral') ? 1.5 : 0);
+    const alCostado = r.left > columna.right - 10 || r.right < columna.left + 10;
+    const puntos = (empieza ? (r.top - arriba) / alto : lejos ? 2 + lejos / alto : 1) + (alCostado ? 1.5 : 0);
     if (puntos >= menor) return;
     menor = puntos;
-    const parte = empieza ? 0 : Math.min(1, Math.max(0, (renglon - r.top) / r.height));
-    Object.assign(lectura, { bloque, parte, altura: (r.top + parte * r.height - arriba) / alto });
+    anotar(bloque, r, empieza ? 0 : Math.min(1, Math.max(0, (renglon - r.top) / r.height)));
   });
 }
 function volverAlLugar() {
