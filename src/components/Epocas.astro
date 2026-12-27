@@ -1,0 +1,49 @@
+---
+// El selector de épocas. Va en un <template> porque sin JavaScript no serviría: epocas.js lo monta en un shadow DOM,
+// así los estilos de cada época no lo tocan y la barra se ve siempre igual.
+import { epocas, inicial } from '../data/epocas.js';
+
+const [desde, hasta] = [epocas[0].anio, epocas.at(-1).anio];
+---
+
+<div class="epocas">
+  <template>
+    <div class="fichas" id="fichas" aria-live="polite">
+      {epocas.map((e) => (
+        <article data-epoca={e.id} hidden>
+          <h2>{e.nombre}{e.id !== 'hoy' && <span>, {e.id}</span>}</h2>
+          <p class="tecnica">{e.tecnica}</p>
+          <p>{e.texto}</p>
+          <p class="fuente">Fuente: <a href={e.fuente.url} target="_blank" rel="noopener">{e.fuente.titulo}</a></p>
+        </article>
+      ))}
+      <button class="cerrar" type="button" aria-label="Cerrar la ficha">×</button>
+    </div>
+    <form class="barra">
+      <p class="lema" id="lema">Ver esta página como en</p>
+      <button class="paso" type="button" data-paso="-1" aria-label="Época anterior">‹</button>
+      <div class="regla" role="radiogroup" aria-labelledby="lema" style={`--anios: ${hasta - desde}`}>
+        {epocas.map((e) => (
+          <label style={`--pos: ${e.anio - desde}`}>
+            <input
+              type="radio"
+              name="epoca"
+              value={e.id}
+              checked={e.id === inicial}
+              aria-label={`${e.id}, ${e.nombre}`}
+              data-css={e.css}
+              data-color={e.color}
+              data-noche={e.noche}
+              data-abiertos={e.abiertos}
+              data-teclas={e.teclas}
+            />
+            <span aria-hidden="true">{e.id === 'hoy' ? 'Hoy' : <><i>{e.id.slice(0, 2)}</i>{e.id.slice(2)}</>}</span>
+          </label>
+        ))}
+      </div>
+      <button class="paso" type="button" data-paso="1" aria-label="Época siguiente">›</button>
+      <button class="info" type="button" aria-controls="fichas" aria-label="Qué tenía esta época">i</button>
+      <button class="pasar" type="button">ver pasar los años</button>
+    </form>
+  </template>
+</div>

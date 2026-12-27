@@ -1,0 +1,9 @@
+---
+// Un ícono del sitio. El pixel art va en el HTML; las épocas que usan otro estilo de ícono lo tapan por CSS
+// y ponen la silueta de styles/siluetas.css, que se elige con data-dibujo.
+import Pixel from './Pixel.astro';
+
+const { nombre, escala = 1 } = Astro.props;
+---
+
+<span class="dibujo" data-dibujo={nombre} aria-hidden="true"><Pixel nombre={nombre} escala={escala} /></span>

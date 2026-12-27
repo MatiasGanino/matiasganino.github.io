@@ -1,0 +1,67 @@
+/* La barra de épocas. Vive en un shadow DOM: es igual en todas las épocas y se nota que no es parte de la página. */
+:host { all: initial; position: fixed; inset: auto 0 0; z-index: 1000; font: 13px/1.5 system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; color: #e8e8e8; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+:focus-visible { outline: 2px solid #f5b841; outline-offset: -2px; }
+
+.barra { display: flex; align-items: stretch; justify-content: center; height: 46px; padding: 0 12px; background: #161616; border-top: 1px solid #000; box-shadow: 0 -1px 0 #6b6b6b; }
+.lema, .pasar { align-self: center; white-space: nowrap; }
+.lema { padding-right: 10px; color: #a8a8a8; }
+.paso { width: 34px; font-size: 22px; line-height: 1; }
+.paso:hover, .pasar:hover { color: #f5b841; }
+.paso:disabled { color: #555; cursor: default; }
+.info { align-self: center; width: 22px; height: 22px; margin-left: 8px; border: 1px solid currentColor; border-radius: 50%; font: italic 700 13px/1 Georgia, 'Times New Roman', serif; }
+.info:hover, .info[aria-expanded="true"] { color: #f5b841; }
+/* Ancho fijo: al cambiar a "parar" la regla no se corre */
+.pasar { width: 132px; margin-left: 12px; padding: 6px 4px; text-align: left; text-decoration: underline; text-underline-offset: 3px; }
+
+/* La regla está a escala: la distancia entre dos épocas son los años que las separan, una rayita por año */
+.regla {
+  --anio: calc((100% - 44px) / var(--anios));
+  position: relative;
+  flex: 0 1 760px;
+  background: linear-gradient(90deg, #5d5d5d 1px, transparent 1px) 22px 0 / var(--anio) 5px repeat-x;
+}
+.regla label { position: absolute; left: calc(var(--pos) * var(--anio) + 22px); top: 0; width: 42px; height: 100%; margin-left: -21px; display: grid; place-items: center; padding-top: 7px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.regla label::before { content: ''; position: absolute; left: 21px; top: 0; width: 1px; height: 10px; background: #cfcfcf; }
+.regla input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.regla span { padding: 1px 4px 2px; }
+.regla i { font-style: normal; }
+.regla label:hover span { color: #f5b841; }
+.regla :checked + span { background: #f5b841; color: #161616; font-weight: 700; }
+.regla :focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* La ficha: el cartelito que va al lado de la obra en un museo */
+.fichas { position: absolute; right: 20px; bottom: calc(100% + 18px); width: min(350px, 100vw - 40px); padding: 15px 34px 15px 18px; background: #fff; color: #222; box-shadow: 0 0 0 1px rgba(0, 0, 0, .18), 0 3px 10px rgba(0, 0, 0, .28); }
+.fichas h2 { font-size: 16px; line-height: 1.3; }
+.fichas h2 span { font-weight: 400; }
+.fichas p { margin-top: 7px; }
+.fichas .tecnica { margin-top: 0; font-style: italic; color: #555; }
+.fichas .fuente { font-size: 12px; color: #555; }
+.fichas a { color: inherit; text-underline-offset: 2px; }
+.fichas a:hover { color: #000; }
+.cerrar { position: absolute; top: 5px; right: 5px; width: 28px; height: 28px; font-size: 20px; line-height: 1; color: #666; }
+.cerrar:hover { color: #000; }
+
+@media (max-width: 1060px) {
+  .lema { display: none; }
+}
+/* En pantallas angostas no entra a escala: años de dos cifras y todos a la misma distancia */
+@media (max-width: 860px) {
+  .barra { padding: 0; }
+  .pasar { position: absolute; right: 0; bottom: 100%; width: auto; margin: 0; padding: 6px 12px 7px; background: #161616; font-size: 12px; }
+  .info { width: 30px; height: 30px; margin: 0 8px 0 4px; }
+  .regla { display: flex; flex: 1; background: none; }
+  .regla label { position: relative; left: auto; flex: 1; width: auto; margin: 0; }
+  .regla label::before { left: 50%; }
+  .fichas { right: 0; bottom: 100%; width: 100%; padding-inline: 16px 40px; box-shadow: 0 -1px 0 #6b6b6b; }
+  .fichas:not([hidden]) ~ .barra .pasar { display: none; }
+}
+@media (max-width: 480px) {
+  .paso { display: none; }
+  /* ’97 en lugar de 1997 */
+  .regla i { font-size: 0; }
+  .regla i::before { content: '’'; font-size: 13px; }
+}
+@media print { :host { display: none; } }

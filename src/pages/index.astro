@@ -1,10 +1,10 @@
 ---
-import '@fontsource/silkscreen/latin-400.css';
-import '../styles/global.css';
-import '../styles/botones.css';
+import '../styles/comun.css';
 import { cv } from '../data/cv.js';
+import { epocas, inicial } from '../data/epocas.js';
 import Boton88 from '../components/Boton88.astro';
-import Pixel from '../components/Pixel.astro';
+import Dibujo from '../components/Dibujo.astro';
+import Epocas from '../components/Epocas.astro';
 
 const base = import.meta.env.BASE_URL;
 const sinProtocolo = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -14,6 +14,9 @@ const roles = new Intl.ListFormat('es').format(cv.roles);
 // En dev el PDF no existe (lo genera `npm run pdf` sobre dist/): el link abre /cv para poder probarlo
 const pdfHref = import.meta.env.DEV ? `${base}cv/` : `${base}${cv.pdf}`;
 const pdfDescarga = import.meta.env.DEV ? undefined : cv.pdf;
+// En cuántos proyectos se usó cada tecnología: da el tamaño en la nube de etiquetas de 2007
+const usos = (t) => cv.proyectos.filter((p) => t.split(' / ').some((n) => p.stack.includes(n))).length;
+const hojas = Object.fromEntries(epocas.map((e) => [e.id, e.css]));
 // El sitio se arma de nuevo en cada deploy, así que la fecha del build es la de la última actualización
 const hoy = new Date().toLocaleDateString('es-AR', { dateStyle: 'long', timeZone: 'America/Argentina/Buenos_Aires' });
 const anioActual = new Date().getFullYear();
@@ -78,6 +81,14 @@ const personaLd = {
         document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#080c1f' : '#cfd8ea';
       })();
     </script>
+    <!-- La época va en la dirección (?epoca=1997). El <link> se escribe acá para que nada se pinte sin su estilo -->
+    <script is:inline define:vars={{ hojas, inicial }}>
+      var epoca = (/[?&]epoca=(\w+)/.exec(location.search) || [])[1];
+      if (!hojas[epoca]) epoca = inicial;
+      document.documentElement.dataset.epoca = epoca;
+      document.write('<link rel="stylesheet" href="' + hojas[epoca] + '" data-epoca="' + epoca + '">');
+    </script>
+    <noscript><link rel="stylesheet" href={hojas[inicial]} /></noscript>
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
   </head>
   <body>
@@ -86,7 +97,7 @@ const personaLd = {
         <div class="cartel__texto">
           <h1>{cv.nombre}</h1>
           <p class="cartel__roles">{roles}</p>
-          <p class="cartel__bajada">{cv.bajada}</p>
+          <p class="cartel__bajada"><span>{cv.bajada}</span></p>
         </div>
         <canvas class="cartel__teclas" aria-hidden="true"></canvas>
       </header>
@@ -98,8 +109,8 @@ const personaLd = {
         <a href="#formacion">Estudios</a>
         <a href="#contacto">Contacto</a>
         <button class="menu__tema js-theme" type="button">
-          <span class="de-dia"><Pixel nombre="luna" /> modo noche</span>
-          <span class="de-noche"><Pixel nombre="sol" /> modo día</span>
+          <span class="de-dia"><Dibujo nombre="luna" /> modo noche</span>
+          <span class="de-noche"><Dibujo nombre="sol" /> modo día</span>
         </button>
       </nav>
 
@@ -107,18 +118,18 @@ const personaLd = {
         <div class="cuerpo">
           <aside class="caja caja--datos" aria-label="Datos de contacto">
             <p class="estado">
-              <Pixel nombre="persona" escala={2} />
+              <Dibujo nombre="persona" escala={2} />
               <span><b>{cv.nombre.split(' ')[0]}</b> ({cv.estado})<br /><i>{cv.disponibilidad}</i></span>
             </p>
             <p class="bajar">
-              <a href={pdfHref} download={pdfDescarga}><Pixel nombre="pdf" />Descargar CV (PDF)</a>
+              <a href={pdfHref} download={pdfDescarga}><Dibujo nombre="pdf" />Descargar CV (PDF)</a>
               <svg class="bajar__trazo" viewBox="0 0 204 62" width="218" height="62" preserveAspectRatio="none" fill="none" shape-rendering="crispEdges" aria-hidden="true">
                 <path d="M158 12 145 11 131 10 117 9 104 8 91 9 78 8 66 10 53 11 42 12 31 15 22 18 16 22 12 25 12 28 14 31 18 35 24 38 30 41 38 43 46 46 53 47 63 49 74 49 86 50 98 52 111 51 124 52 137 51 148 50 157 48 165 46 172 44 176 41 180 38 184 35 187 30 187 27 184 24 180 21 173 19 164 16 153 16 141 15 130 15 118 16 106 16" />
               </svg>
             </p>
             <ul class="datos">
-              <li><Pixel nombre="sobre" /><a href={`mailto:${cv.email}`}>{cv.email}</a></li>
-              <li><Pixel nombre="in" /><a href={cv.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
+              <li><Dibujo nombre="sobre" /><a href={`mailto:${cv.email}`}>{cv.email}</a></li>
+              <li><Dibujo nombre="in" /><a href={cv.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>
             </ul>
           </aside>
 
@@ -133,7 +144,7 @@ const personaLd = {
               <dl class="hago">
                 {cv.especialidades.map((e) => (
                   <div>
-                    <dt><Pixel nombre={e.dibujo} />{e.titulo}</dt>
+                    <dt><Dibujo nombre={e.dibujo} />{e.titulo}</dt>
                     <dd>{e.texto}</dd>
                   </div>
                 ))}
@@ -148,14 +159,14 @@ const personaLd = {
                 {cv.proyectos.map((p, i) => (
                   <details class="fila" open={i === 0}>
                     <summary>
-                      <Pixel nombre={p.dibujo} />
+                      <Dibujo nombre={p.dibujo} />
                       <h3 class="fila__nombre">{p.nombre}</h3>
                       <span class="fila__cliente">{p.cliente}</span>
                       <span class="fila__tipo">{p.tipo}{p.freelance && <> <i>(freelance)</i></>}</span>
                       <span class="fila__para">{p.dispositivo === 'movil' ? 'Celular' : 'Web'}</span>
                     </summary>
                     <div class="fila__detalle">
-                      <div class={`fila__dibujo fila__dibujo--${p.color}`}><Pixel nombre={p.dibujo} escala={3} /></div>
+                      <div class={`fila__dibujo fila__dibujo--${p.color}`}><Dibujo nombre={p.dibujo} escala={3} /></div>
                       <div>
                         <p>{p.descripcion}</p>
                         <ul>{p.hice.map((h) => <li>{h}</li>)}</ul>
@@ -185,7 +196,7 @@ const personaLd = {
               {cv.habilidades.map((h) => (
                 <>
                   <h3>{h.grupo}</h3>
-                  <ul class="b88s">{h.items.map((t) => <Boton88 nombre={t} />)}</ul>
+                  <ul class="b88s">{h.items.map((t) => <Boton88 nombre={t} peso={usos(t)} />)}</ul>
                 </>
               ))}
             </section>
@@ -234,12 +245,14 @@ const personaLd = {
 
       <footer class="pie">
         <p>© {anioActual} {cv.nombre}. Última actualización: {hoy}.</p>
-        <p>Parece de 2004, pero por dentro es Astro y Three.js.</p>
+        <p class="js-parece">Parece de {inicial}, pero por dentro es Astro y Three.js.</p>
         <!-- Cuenta en el navegador de cada uno (ver main.js): no hay servidor donde guardar las de todos -->
         <p class="visitas js-visitas" hidden>Visitas: <b></b> <span>(solo las tuyas: acá no hay base de datos)</span></p>
         <p><a href="#inicio">volver arriba</a></p>
       </footer>
     </div>
+
+    <Epocas />
 
     <script>
       import '../scripts/main.js';

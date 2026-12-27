@@ -1,0 +1,37 @@
+/* 1993, sin estilos: más o menos lo que mostraba Mosaic. El CSS no existía todavía, así que este archivo hace al revés
+   que los demás: repite lo que ponía el navegador y esconde lo que en esa época no se podía hacer. */
+body { margin: 8px; background: #c0c0c0; color: #000; font: 16px/1.25 'Times New Roman', Times, serif; }
+a, .js-copy { color: #00e; text-decoration: underline; }
+a:visited { color: #551a8b; }
+a:active { color: #f00; }
+h1 { margin: .5em 0; font-size: 32px; line-height: 1.1; }
+h2 { margin: .8em 0; font-size: 24px; line-height: 1.1; }
+h3 { margin: 1em 0 .3em; font-size: 18px; }
+p { margin: 1em 0; }
+dt { margin-top: .5em; font-weight: bold; }
+canvas, .dibujo, .bajar__trazo, .menu__tema, .grilla__cab, .grilla__pie { display: none; }
+
+/* El menú era una lista, y las líneas, <hr> */
+.menu a { display: list-item; width: fit-content; margin-left: 40px; }
+.menu a::marker { color: #000; }
+section::before { content: ''; display: block; margin: 16px 0; border: 1px inset #eee; }
+.datos li { margin: .2em 0; }
+
+/* Mosaic no mostraba tablas: cada fila queda como un renglón */
+table, tbody, td { display: inline; }
+tr { display: list-item; margin: .2em 0 .2em 40px; }
+th { display: inline; }
+th::after { content: ' '; }
+.ficha th::after { content: ': '; }
+
+summary { list-style: none; }
+summary::-webkit-details-marker { display: none; }
+.fila__cliente::after { content: '. '; }
+.fila__tipo::after { content: ', '; }
+.js-copy { padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.b88 > span > span { display: inline; }
+.b88s { columns: 3 170px; max-width: 700px; }
+
+/* La firma del final iba en <address>, que se ve en cursiva */
+footer { font-style: italic; }
+footer::before { content: ''; display: block; margin: 16px 0; border: 1px inset #eee; }

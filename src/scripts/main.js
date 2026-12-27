@@ -1,3 +1,5 @@
+import { pintarBarraDelNavegador, teclas } from './epocas.js';
+
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -8,7 +10,7 @@ $('.js-theme').addEventListener('click', () => {
   const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
   root.dataset.theme = next;
   try { localStorage.setItem('theme', next); } catch (e) {}
-  $('meta[name="theme-color"]').content = next === 'dark' ? '#080c1f' : '#cfd8ea';
+  pintarBarraDelNavegador();
 });
 
 // ---------- Copiar el mail (para quien no tiene un programa de correo configurado) ----------
@@ -46,7 +48,9 @@ try {
 // ---------- Teclas 3D (se cargan aparte para no frenar la primera pintura) ----------
 const canvas = $('.cartel__teclas');
 import('./stage3d.js')
-  // En celular las teclas son más chicas: con el píxel fino se siguen leyendo las letras
-  .then((m) => m.createStage(canvas, { reduced, pixel: canvas.clientWidth < 440 ? 1 : 2 }))
+  .then((m) => {
+    const escenario = m.createStage(canvas, { reduced, acabado: teclas() });
+    addEventListener('epoca', () => escenario.acabar(teclas()));
+  })
   // Sin WebGL (equipos viejos o GPU deshabilitada) el encabezado queda sin teclas, sin errores
   .catch(() => canvas.classList.add('is-off'));

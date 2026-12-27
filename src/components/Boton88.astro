@@ -2,14 +2,14 @@
 import { botones } from '../data/botones.js';
 import Pixel from './Pixel.astro';
 
-const { nombre } = Astro.props;
+const { nombre, peso } = Astro.props;
 const { icono, renglones = [nombre] } = botones[nombre] ?? {};
 const espacio = nombre.includes(' ') ? ' ' : '';
 // "JSF / PrimeFaces" → b88-jsf-primefaces
 const clase = nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-');
 ---
 
-<li class={`b88 b88-${clase}`}>
+<li class={`b88 b88-${clase}`} data-peso={peso}>
   {icono && <Pixel nombre={icono} />}
   <span>{renglones.map((r, i) => <>{i > 0 && espacio}<span>{r}</span></>)}</span>
 </li>
