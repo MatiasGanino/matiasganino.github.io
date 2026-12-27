@@ -60,7 +60,9 @@ function acomodar() {
   document.querySelector('.js-parece').textContent = actual.value === 'hoy'
     ? 'Parece de hoy y es de hoy: por dentro es Astro y Three.js.'
     : `Parece de ${actual.value}, pero por dentro es Astro y Three.js.`;
-  // En algunas épocas no había nada para desplegar: se muestran todos los proyectos, y al salir vuelven a como estaban
+  // En algunas épocas no había nada para desplegar: se muestran todos los proyectos (el teclado los saltea) y al salir
+  // vuelven a como estaban
+  filas.forEach((f) => (f.firstElementChild.tabIndex = actual.dataset.abiertos ? -1 : 0));
   if (actual.dataset.abiertos && !abiertasAntes) {
     abiertasAntes = filas.map((f) => f.open);
     filas.forEach((f) => (f.open = true));

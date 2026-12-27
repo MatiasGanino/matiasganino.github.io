@@ -71,6 +71,7 @@ section + section, .lateral, .abajo > section { margin-top: 30px; }
 .perfil { font-size: 13px; line-height: 1.7; }
 .perfil s { color: var(--tenue); }
 .caja--datos { font-size: 11px; line-height: 1.5; }
+.datos a { padding: 3px 0; }
 .estado b { color: #fff; }
 .estado i { font-style: normal; color: var(--tenue); }
 .bajar a { display: block; margin: 9px 0; padding: 6px 4px 7px; border: 1px solid var(--naranja); font-weight: bold; text-align: center; }

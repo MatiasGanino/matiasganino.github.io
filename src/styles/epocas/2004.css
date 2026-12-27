@@ -220,6 +220,7 @@ h2 {
 
 .pie { display: flex; flex-wrap: wrap; gap: 3px 18px; padding: 12px 24px 14px 30px; border-top: 1px solid var(--raya); background: var(--papel-2); color: var(--tenue); font-size: 11px; }
 .pie p:last-child { margin-left: auto; }
+.pie a { padding: 5px 0; } /* más lugar para el dedo; no se nota */
 .visitas b { padding: 1px 3px 2px 5px; background: #000; color: #fff; font: 16px/1 Silkscreen, 'Courier New', monospace; letter-spacing: 1px; vertical-align: -1px; }
 
 /* De noche los contornos oscuros de los dibujitos se pierden: --figurita les hace un borde claro alrededor */

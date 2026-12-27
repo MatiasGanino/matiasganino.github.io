@@ -130,6 +130,7 @@ h2 { margin-bottom: 40px; font-size: 54px; font-weight: 300; line-height: 1.1; t
 #contacto > p { margin-bottom: 26px; font-size: 25px; font-weight: 300; line-height: 1.5; text-align: center; }
 #contacto a { color: var(--noche); text-decoration: underline; text-underline-offset: 4px; }
 #contacto tr + tr > * { border-top: 1px solid #d4ac0d; }
+#contacto :focus-visible { outline-color: var(--noche); }
 .textual { padding: 2px 14px 3px; border: 1px solid; border-radius: 4px; background: none; color: inherit; font: inherit; font-size: 16px; cursor: pointer; }
 .textual:hover { background: var(--noche); color: #fff; }
 
