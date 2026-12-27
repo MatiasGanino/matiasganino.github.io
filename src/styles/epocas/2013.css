@@ -36,7 +36,7 @@ h2 { margin-bottom: 40px; font-size: 54px; font-weight: 300; line-height: 1.1; t
 
 .menu { position: fixed; z-index: 10; top: 0; left: 0; right: 0; display: flex; justify-content: center; background: var(--noche); }
 .menu a { padding: 13px 24px 12px; color: #fff; font-size: 17px; }
-.menu a:hover, .menu a:focus-visible { background: var(--turquesa); text-decoration: none; }
+.menu a:hover, .menu a:focus-visible { background: var(--verde); text-decoration: none; }
 
 /* ---------- Portada ---------- */
 .cartel { padding: 132px 24px 0; background: var(--turquesa); color: #fff; text-align: center; }
@@ -62,7 +62,7 @@ h2 { margin-bottom: 40px; font-size: 54px; font-weight: 300; line-height: 1.1; t
 
 /* ---------- Quién soy / Qué hago ---------- */
 .perfil { max-width: 820px; margin: 0 auto; font-size: 25px; font-weight: 300; line-height: 1.6; text-align: center; }
-.perfil s { color: #6c7a89; }
+.perfil s { color: #5d6d7e; }
 #especialidades { background: var(--nube); }
 .hago { display: grid; grid-template-columns: repeat(4, 1fr); gap: 34px; text-align: center; }
 .hago dt { font-size: 23px; line-height: 1.3; }

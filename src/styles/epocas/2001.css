@@ -23,10 +23,10 @@ a:hover { color: #fff; }
 .pagina { position: relative; background: linear-gradient(#25344699, #17212dcc), #1b2633; border: 1px solid var(--linea); }
 
 /* ---------- Encabezado ---------- */
-.cartel { position: relative; overflow: hidden; padding: 24px 22px; border-bottom: 1px solid var(--linea); background: linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(100deg, #35506d, #1d2a38 62%); }
+.cartel { position: relative; overflow: hidden; padding: 24px 22px; border-bottom: 1px solid var(--linea); background: linear-gradient(#ffffff0a 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(90deg, #ffffff0a 1px, transparent 1px) 0 0 / 10px 10px, linear-gradient(100deg, #283d53, #1b2734 62%); }
 .cartel__texto { position: relative; z-index: 1; max-width: 390px; }
 .cartel h1 { color: #fff; font: 25px/1.25 var(--tecno); letter-spacing: -.5px; }
-.cartel__roles { margin-top: 7px; color: var(--naranja); font: var(--pixel); line-height: 1.05; text-wrap: balance; }
+.cartel__roles { margin-top: 7px; color: #ffa445; font: var(--pixel); line-height: 1.05; text-wrap: balance; }
 .cartel__bajada { margin-top: 9px; font-size: 11px; }
 .cartel__teclas { position: absolute; right: 0; top: 0; width: 400px; height: 100%; }
 /* El aro con marquitas que gira atrás de las teclas */
@@ -85,7 +85,7 @@ section + section, .lateral, .abajo > section { margin-top: 30px; }
 .fila summary::-webkit-details-marker { display: none; }
 .fila summary::before { content: ''; position: absolute; left: 12px; top: 13px; border: 5px solid transparent; border-left-color: var(--naranja); transition: transform .2s; }
 .fila[open] summary::before { transform: translate(-2px, 2px) rotate(90deg); }
-.fila summary:hover, .fila[open] summary { background: #3a526b; }
+.fila summary:hover, .fila[open] summary { background: #2c4054; }
 .fila summary:focus-visible { outline-offset: -2px; }
 .fila h3 { grid-area: nombre; color: #fff; font: bold 12px/1.5 Verdana, 'DejaVu Sans', sans-serif; }
 .fila__cliente { grid-area: cliente; color: #a9bbce; }
@@ -105,7 +105,7 @@ section + section, .lateral, .abajo > section { margin-top: 30px; }
 .textual:hover { color: #fff; }
 
 .numeros { width: 100%; border-spacing: 0; }
-.numeros tbody { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.numeros tbody { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 10px; }
 .numeros tr { display: block; padding: 9px 12px 11px; border: 1px solid #35485c; background: #131c2680; }
 .numeros th, .numeros td { display: block; padding: 0; text-align: left; font-size: 11px; line-height: 1.4; }
 .numeros th { color: var(--naranja); font: 28px/1.3 var(--tecno); }

@@ -71,29 +71,38 @@ function acomodar() {
 }
 
 // ---------- Cambiar de época sin perder el lugar ----------
-// Las páginas miden muy distinto: se anota qué bloque se estaba leyendo y por qué parte iba, y después se vuelve ahí
-const bloques = $$('main section');
+// Las páginas miden muy distinto: se anota qué bloque se estaba leyendo y por qué parte iba, y después se vuelve ahí.
+// Si no se movió desde el cambio anterior sigue valiendo lo anotado: así, pasando varias épocas seguidas, no se corre
 const main = document.querySelector('main');
-// Quién se desplaza y a qué altura se está leyendo. En 2001 no es la página sino el panel del medio
-function vista() {
-  const panel = getComputedStyle(main).overflowY === 'auto';
-  return {
-    caja: panel ? main : document.scrollingElement,
-    linea: panel ? main.getBoundingClientRect().top + main.clientHeight * 0.3 : innerHeight * 0.3,
-  };
+const bloques = [...filas, ...$$('section', main)]; // primero los proyectos, que son más precisos que su sección
+let lectura = null;
+function medir() {
+  // Quién se desplaza: en 2001 no es la página sino el panel del medio
+  const caja = getComputedStyle(main).overflowY === 'auto' ? main : document.scrollingElement;
+  const resto = caja.scrollHeight - caja.clientHeight;
+  const comienzo = caja.getBoundingClientRect().top - (caja === main ? main.scrollTop : 0);
+  return { caja, resto, comienzo };
 }
 function anotarLugar() {
-  const { caja, linea } = vista();
-  if (caja.scrollTop < 60) return () => vista().caja.scrollTo({ top: 0, behavior: 'instant' });
-  const distancia = (b) => { const r = b.getBoundingClientRect(); return Math.max(r.top - linea, linea - r.bottom, 0); };
+  const { caja, resto, comienzo } = medir();
+  if (lectura && Math.abs(caja.scrollTop - lectura.quedo) < 3) return;
+  // En las puntas se queda en la punta: arriba de todo o al final
+  lectura = { punta: caja.scrollTop < 60 ? 0 : 1 };
+  if (caja.scrollTop < 60 || caja.scrollTop > resto - 60) return;
+  // El renglón que se lee baja por la pantalla a medida que se avanza: al final de la página es el último
+  const renglon = comienzo + (caja.scrollTop / resto) * caja.scrollHeight;
+  const distancia = (b) => { const r = b.getBoundingClientRect(); return Math.max(r.top - renglon, renglon - r.bottom, 0); };
   const bloque = bloques.reduce((a, b) => (distancia(b) < distancia(a) ? b : a));
-  const antes = bloque.getBoundingClientRect();
-  const parte = Math.min(1, Math.max(0, (linea - antes.top) / antes.height));
-  return () => {
-    const ahora = bloque.getBoundingClientRect();
-    const nueva = vista();
-    nueva.caja.scrollBy({ top: ahora.top + parte * ahora.height - nueva.linea, behavior: 'instant' });
-  };
+  const r = bloque.getBoundingClientRect();
+  lectura = { bloque, parte: Math.min(1, Math.max(0, (renglon - r.top) / r.height)) };
+}
+function volverAlLugar() {
+  const { bloque, parte, punta } = lectura;
+  const { caja, resto, comienzo } = medir();
+  const r = bloque?.getBoundingClientRect();
+  const avance = bloque ? (r.top + parte * r.height - comienzo) / caja.scrollHeight : punta;
+  caja.scrollTo({ top: avance * resto, behavior: 'instant' });
+  lectura.quedo = caja.scrollTop;
 }
 
 // ---------- 2001: la intro que todos salteaban ----------
@@ -118,6 +127,7 @@ function intro() {
   })();
 }
 
+let pase = null; // el cambio que se está animando
 async function ir(id, { ficha = conFicha } = {}) {
   if (id === actual.value) return;
   const anterior = actual;
@@ -128,7 +138,7 @@ async function ir(id, { ficha = conFicha } = {}) {
   if (actual.value !== id) return; // mientras cargaba eligieron otra
 
   const cambiar = () => {
-    const volver = anotarLugar();
+    anotarLugar();
     $$('link[data-epoca]').forEach((l) => (l.media = l === hoja ? 'all' : 'not all'));
     root.dataset.epoca = id;
     acomodar();
@@ -138,17 +148,33 @@ async function ir(id, { ficha = conFicha } = {}) {
     else url.searchParams.set('epoca', id);
     history.replaceState(null, '', url);
     dispatchEvent(new CustomEvent('epoca', { detail: id }));
-    volver();
+    volverAlLugar();
     intro();
   };
   if (!document.startViewTransition || quieto.matches) return cambiar();
   root.dataset.hacia = opciones.indexOf(actual) > opciones.indexOf(anterior) ? 'adelante' : 'atras';
-  document.startViewTransition(async () => {
+  const este = document.startViewTransition(async () => {
     cambiar();
     // Se le da un momento a la tipografía de esa época, para que no aparezca cambiando de letra
     await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]);
   });
+  pase = este;
+  este.finished.catch(() => {}).then(() => { if (pase === este) pase = null; });
 }
+
+// Mientras dura la animación el navegador no deja tocar nada: los clics le llegan al documento. Para que no se pierdan,
+// al tocar se corta la animación y el clic se repite sobre lo que haya en ese lugar
+let cortado = false;
+addEventListener('pointerdown', () => {
+  cortado = !!pase;
+  pase?.skipTransition();
+}, true);
+addEventListener('click', (e) => {
+  if (!cortado || e.target !== root) return;
+  cortado = false;
+  const debajo = document.elementFromPoint(e.clientX, e.clientY);
+  (debajo === lugar ? barra.elementFromPoint(e.clientX, e.clientY) : debajo)?.click();
+}, true);
 
 // ---------- Controles ----------
 const vecina = (n) => opciones[opciones.indexOf(actual) + n];

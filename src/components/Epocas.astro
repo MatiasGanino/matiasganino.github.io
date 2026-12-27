@@ -8,7 +8,7 @@ const [desde, hasta] = [epocas[0].anio, epocas.at(-1).anio];
 
 <div class="epocas">
   <template>
-    <div class="fichas" id="fichas" aria-live="polite">
+    <div class="fichas" id="fichas" role="region" aria-label="Sobre esta época" aria-live="polite">
       {epocas.map((e) => (
         <article data-epoca={e.id} hidden>
           <h2>{e.nombre}{e.id !== 'hoy' && <span>, {e.id}</span>}</h2>
@@ -19,7 +19,7 @@ const [desde, hasta] = [epocas[0].anio, epocas.at(-1).anio];
       ))}
       <button class="cerrar" type="button" aria-label="Cerrar la ficha">×</button>
     </div>
-    <form class="barra">
+    <form class="barra" aria-label="Épocas del diseño web">
       <p class="lema" id="lema">Ver esta página como en</p>
       <button class="paso" type="button" data-paso="-1" aria-label="Época anterior">‹</button>
       <div class="regla" role="radiogroup" aria-labelledby="lema" style={`--anios: ${hasta - desde}`}>
