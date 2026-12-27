@@ -34,7 +34,7 @@ export default function gif() {
 
   const geo = facetada();
   const plano = new THREE.PlaneGeometry(0.74, 0.74);
-  const { grupo, mover } = flotando((t) => {
+  const { grupo, mover, apretar } = flotando((t) => {
     const cuerpo = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: t.color, flatShading: true }));
     // alphaTest: las letras salen con el borde duro, sin medios tonos que las laven
     const cara = new THREE.Mesh(plano, new THREE.MeshBasicMaterial({ map: letras(t.texto, { tinta: t.tinta }), alphaTest: 0.42 }));
@@ -60,6 +60,7 @@ export default function gif() {
     grupo,
     camara,
     mover,
+    apretar,
     medir(w, h) {
       dibujo.setSize(w, h);
       paso.set(1 / w, 1 / h);

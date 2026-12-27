@@ -1,0 +1,215 @@
+/* 2011, texturas: la pantalla imita objetos. Un escritorio de madera, una etiqueta de cuero cosida, una cinta de tela
+   doblada, hojas de papel con el borde en zigzag, polaroids con cinta scotch y letras hundidas en el papel. */
+@import '@fontsource/lobster/latin-400.css';
+@import '../siluetas.css';
+
+:root {
+  /* Las texturas las dibuja el navegador con ruido (feTurbulence): no hay imágenes para bajar */
+  --madera: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='300'%3E%3Cfilter id='t' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.006 .19' numOctaves='5' seed='11' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.62 0 0 0 .1 .43 0 0 0 .03 .27 0 0 0 -.01 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3Cpath fill='%231e0f05' fill-opacity='.62' d='M0 0h900v2H0zM0 100h900v2H0zM0 200h900v2H0zM312 2h2v98h-2zM700 102h2v98h-2zM140 202h2v98h-2z'/%3E%3Cpath fill='%23ffdcb0' fill-opacity='.16' d='M0 2h900v1H0zM0 102h900v1H0zM0 202h900v1H0z'/%3E%3C/svg%3E");
+  --papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='t' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .2 0 0 0 0 .08 .34 0 0 0 -.11'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
+  --cuero: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='t' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='turbulence' baseFrequency='.11' numOctaves='4' seed='7' stitchTiles='stitch' result='n'/%3E%3CfeDiffuseLighting in='n' surfaceScale='1.5' diffuseConstant='1.05' lighting-color='%238a4f2a'%3E%3CfeDistantLight azimuth='235' elevation='58'/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23t)'/%3E%3C/svg%3E");
+  --jean: repeating-linear-gradient(45deg, rgba(255, 255, 255, .1) 0 1px, transparent 1px 3px), repeating-linear-gradient(-45deg, rgba(0, 10, 40, .12) 0 1px, transparent 1px 4px);
+  --hoja: #f8f2e4;
+  --tinta: #46372a;
+  --script: Lobster, 'Brush Script MT', cursive;
+  --hundida: 0 1px 0 rgba(255, 255, 255, .85);
+}
+body { margin: 0; background: #6d4424 var(--madera) 50% 0; color: var(--tinta); font: 15px/1.65 Georgia, 'Times New Roman', serif; }
+p, ul, dl, dd, table, h1, h2, h3 { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: #1f5a85; }
+a:hover { color: #9b2f20; }
+:focus-visible { outline: 2px dashed #1f5a85; outline-offset: 3px; }
+::selection { background: #f3d27a; color: #3a2513; }
+section { scroll-margin-top: 20px; }
+.menu__tema, .bajar__trazo, .grilla__cab { display: none; }
+.pagina { width: min(940px, 100% - 52px); margin: 0 auto; padding-bottom: 34px; }
+
+/* ---------- Encabezado: una etiqueta de cuero y las teclas, apoyadas en el escritorio ---------- */
+.cartel { position: relative; min-height: 396px; padding-top: 28px; }
+.cartel__texto {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  rotate: -3deg;
+  background: radial-gradient(circle at 36% 26%, rgba(255, 220, 170, .3), transparent 58%), var(--cuero);
+  box-shadow: inset 0 1px 1px rgba(255, 225, 185, .55), inset 0 -3px 6px rgba(20, 8, 0, .6), 0 5px 9px rgba(0, 0, 0, .55), 0 14px 30px rgba(0, 0, 0, .35);
+  color: #f6e3c0;
+  text-align: center;
+  text-shadow: 0 -1px 0 rgba(25, 10, 0, .85);
+}
+/* La costura: rayitas con su sombra. Lo primero que nombra Smashing Magazine entre los síntomas de esos años */
+.cartel__texto::before, .lateral .caja:first-child::before { content: ''; position: absolute; inset: 11px; border: 2px dashed #e8cf9d; border-radius: inherit; filter: drop-shadow(0 1px 0 rgba(20, 8, 0, .8)); opacity: .85; }
+.cartel h1 { width: min-content; font: 64px/.86 var(--script); color: #fbeccd; text-shadow: 0 -1px 0 rgba(25, 10, 0, .9), 0 1px 0 rgba(255, 210, 150, .25); }
+.cartel__roles { width: 236px; margin-top: 15px; padding: 7px 0; border: solid rgba(246, 227, 192, .5); border-width: 1px 0; font-size: 12.5px; line-height: 1.4; font-weight: bold; text-wrap: balance; }
+.cartel__bajada { width: 224px; margin-top: 8px; font-size: 12.5px; line-height: 1.42; font-style: italic; text-wrap: balance; }
+.cartel__teclas { position: absolute; right: -60px; top: 0; width: 660px; height: 384px; }
+
+/* ---------- La cinta: pasa por encima de la hoja y se dobla por atrás ---------- */
+.menu {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  margin: 0 -16px;
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 235, 215, .7) 0 7px, transparent 7px 12px) 0 5px / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(255, 235, 215, .7) 0 7px, transparent 7px 12px) 0 calc(100% - 5px) / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, .07) 0 1px, transparent 1px 3px),
+    linear-gradient(#ad3c2b, #8f2b1d);
+  box-shadow: 0 2px 5px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255, 255, 255, .25);
+}
+.menu::before, .menu::after { content: ''; position: absolute; top: 100%; width: 16px; height: 11px; background: #4f130a; }
+.menu::before { left: 0; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.menu::after { right: 0; clip-path: polygon(0 0, 100% 0, 0 100%); }
+.menu a { padding: 14px 22px 15px; color: #fff3e2; font: 20px/1.2 var(--script); text-decoration: none; text-shadow: 0 -1px 0 rgba(50, 5, 0, .8); }
+.menu a:hover, .menu a:focus-visible { background: rgba(50, 5, 0, .3); box-shadow: inset 0 1px 4px rgba(50, 5, 0, .6); }
+
+/* ---------- La hoja ---------- */
+main { position: relative; margin-top: -18px; padding: 52px 40px 34px; background: var(--papel), var(--hoja); box-shadow: 0 3px 8px rgba(0, 0, 0, .5); }
+/* Borde de abajo en zigzag */
+main::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 9px; background: linear-gradient(-45deg, transparent 6px, #f3ecdc 6.5px) 0 0 / 12.05px 9px repeat-x, linear-gradient(45deg, transparent 6px, #f3ecdc 6.5px) 0 0 / 12.05px 9px repeat-x; filter: drop-shadow(0 3px 2px rgba(0, 0, 0, .4)); }
+h2 { margin-bottom: 18px; padding-bottom: 9px; border-bottom: 1px solid #d6c7a8; box-shadow: 0 1px 0 #fffaf0; color: #7b2417; font: 33px/1.1 var(--script); text-shadow: var(--hundida); }
+
+.cuerpo { display: grid; grid-template: "columna datos" auto "columna lateral" 1fr / minmax(0, 1fr) 252px; gap: 34px 40px; }
+.columna { grid-area: columna; }
+.lateral { grid-area: lateral; }
+.columna section + section { margin-top: 38px; }
+
+/* Etiqueta de cartón, con su agujero y el hilo */
+.caja--datos {
+  grid-area: datos;
+  position: relative;
+  margin: 8px -12px 0 0;
+  padding: 46px 20px 20px;
+  rotate: 2deg;
+  isolation: isolate;
+  filter: drop-shadow(0 2px 3px rgba(60, 35, 5, .5));
+  color: #3d2814;
+  text-align: center;
+  font-size: 14px;
+}
+.caja--datos::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--papel), linear-gradient(#e2c596, #d2b07a);
+  -webkit-mask: radial-gradient(circle at 50% 23px, transparent 8px, #000 8.6px);
+  mask: radial-gradient(circle at 50% 23px, transparent 8px, #000 8.6px);
+  clip-path: polygon(26px 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%, 0 26px);
+}
+.caja--datos::before { content: ''; position: absolute; left: 50%; top: 23px; width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 5px solid #a8412f; border-radius: 50%; box-shadow: 0 1px 1px rgba(0, 0, 0, .35), inset 0 1px 1px rgba(0, 0, 0, .35); }
+.estado .dibujo { display: none; }
+.estado { text-shadow: 0 1px 0 rgba(255, 245, 220, .6); }
+.estado b { display: block; font: 27px/1.1 var(--script); }
+/* El botón azul de Bootstrap 2, que en 2012 estaba en todos lados */
+.bajar { margin: 15px 0 13px; }
+.bajar a { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 8px 12px; border: 1px solid; border-color: #0052a3 #0052a3 #002a80; border-radius: 6px; background: linear-gradient(#0083c9, #04c); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), 0 1px 2px rgba(0, 0, 0, .3); color: #fff; font: bold 17.5px/1.15 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: -.3px; text-decoration: none; text-shadow: 0 -1px 0 rgba(0, 0, 0, .35); }
+.bajar a:hover { background: #04c; }
+.bajar a:active { box-shadow: inset 0 2px 5px rgba(0, 0, 0, .4); }
+.datos li { display: flex; align-items: center; justify-content: center; gap: 7px; }
+.datos a { color: #17496e; }
+.datos .dibujo { color: #6d4d28; font-size: 17px; }
+
+/* ---------- Quién soy / Qué hago ---------- */
+.perfil { font-size: 16.5px; line-height: 1.7; }
+.perfil s { color: #7a6a57; text-decoration-color: #9b2f20; }
+.hago { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 26px; }
+.hago > div { position: relative; min-height: 70px; padding-left: 86px; }
+.hago dt { font-size: 17px; font-weight: bold; text-shadow: var(--hundida); }
+.hago dd { font-size: 14px; line-height: 1.55; }
+/* Parches de jean */
+.hago .dibujo { position: absolute; left: 0; top: 2px; width: 68px; height: 68px; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 38% 28%, rgba(255, 255, 255, .22), transparent 60%), var(--jean), #35557d; box-shadow: 0 2px 4px rgba(40, 25, 10, .5), inset 0 1px 1px rgba(255, 255, 255, .35); color: #f4ecd9; font-size: 34px; }
+.hago .dibujo::before, .fila__dibujo .dibujo::before { background: var(--silueta) center / contain no-repeat; -webkit-mask: none; mask: none; filter: invert(.95) sepia(.25) drop-shadow(0 -1px 0 rgba(0, 15, 45, .7)); }
+.hago .dibujo::after { content: ''; position: absolute; inset: 5px; border: 1.5px dashed #e6b257; border-radius: 50%; }
+
+/* ---------- Proyectos: fichas de cartulina; adentro, una hoja rayada con la foto pegada ---------- */
+.fila { margin-top: 5px; box-shadow: 0 1px 3px rgba(60, 40, 15, .45); }
+.fila summary { display: grid; grid-template: "nombre tipo para" "cliente tipo para" / 1fr auto 56px; align-items: center; gap: 0 12px; padding: 10px 14px 11px 16px; background: var(--papel), linear-gradient(#efe0bf, #e4d1a7); box-shadow: inset 0 1px 0 rgba(255, 252, 240, .9); list-style: none; cursor: pointer; font-size: 13px; line-height: 1.4; }
+.fila summary::-webkit-details-marker { display: none; }
+.fila summary:hover, .fila[open] summary { background: var(--papel), linear-gradient(#f6eacf, #ecdcb8); }
+.fila summary .dibujo { display: none; }
+.fila h3 { grid-area: nombre; color: #4b2a12; font: bold 17px/1.3 Georgia, serif; text-shadow: var(--hundida); }
+.fila__cliente { grid-area: cliente; color: #5f4a33; }
+/* El sello */
+.fila__tipo { grid-area: tipo; padding: 3px 7px 2px; border: 2px solid #96301f; border-radius: 3px; rotate: -4deg; color: #96301f; font: bold 10.5px/1.25 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: .8px; text-align: center; text-transform: uppercase; }
+.fila__tipo i { display: block; font-style: normal; }
+.fila__para { grid-area: para; color: #5f4a33; font-style: italic; text-align: right; }
+.fila__detalle { display: grid; grid-template-columns: 124px 1fr; gap: 24px; padding: 24px 18px 26px; background: linear-gradient(90deg, transparent 151px, #e7a7a0 151px 152px, transparent 152px 154px, #e7a7a0 154px 155px, transparent 155px), linear-gradient(transparent 25px, #c3d8e6 25px) 0 20px / 100% 26px, #fffdf5; font-size: 14px; line-height: 26px; }
+.fila__dibujo { --c: #4b7ba6; position: relative; width: 122px; height: 142px; display: grid; place-items: start center; padding: 9px; rotate: -4deg; background: radial-gradient(circle at 40% 25%, rgba(255, 255, 255, .45), transparent 65%) 50% 9px / 104px 104px no-repeat, linear-gradient(var(--c), var(--c)) 50% 9px / 104px 104px no-repeat, #fff; box-shadow: 0 2px 6px rgba(40, 25, 10, .5); color: #fff; font-size: 66px; }
+.fila__dibujo .dibujo { margin-top: 19px; }
+.fila__dibujo .dibujo::before { filter: invert(1) drop-shadow(0 2px 2px rgba(0, 0, 0, .4)); }
+.fila__dibujo--apps { --c: #6c8f3c; }
+.fila__dibujo--empleos { --c: #b5503f; }
+.fila__dibujo--recafe { --c: #c98a2b; }
+.fila__dibujo::after { content: ''; position: absolute; left: 50%; top: -13px; width: 66px; height: 25px; margin-left: -33px; rotate: 3deg; background: rgba(246, 232, 160, .72); box-shadow: 0 1px 2px rgba(60, 40, 10, .3); }
+.fila__detalle li { padding-left: 17px; }
+.fila__detalle li::before { content: '✓'; float: left; margin-left: -17px; color: #5c7f2c; font-family: 'DejaVu Sans', 'Segoe UI Symbol', sans-serif; font-size: 12px; }
+.fila__stack { color: #6a5843; }
+.grilla__pie { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font-size: 14px; font-style: italic; }
+/* El .btn de Bootstrap 2 */
+.textual { padding: 3px 11px 4px; border: 1px solid; border-color: #ccc #ccc #a8a8a8; border-radius: 4px; background: linear-gradient(#fff, #e6e6e6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2), 0 1px 2px rgba(0, 0, 0, .08); color: #333; font: 13px/18px 'Helvetica Neue', Helvetica, Arial, sans-serif; text-shadow: 0 1px 1px rgba(255, 255, 255, .75); cursor: pointer; }
+.textual:hover { background: #e6e6e6; }
+
+/* ---------- Números en un parche de cuero, tecnologías en etiquetas ---------- */
+.lateral .caja:first-child { position: relative; padding: 24px 26px 22px; border-radius: 16px; background: radial-gradient(circle at 30% 10%, rgba(255, 220, 170, .25), transparent 60%), var(--cuero); box-shadow: inset 0 1px 1px rgba(255, 225, 185, .5), inset 0 -2px 5px rgba(20, 8, 0, .55), 0 3px 7px rgba(40, 20, 0, .55); color: #f8e8cb; text-shadow: 0 -1px 0 rgba(25, 10, 0, .85); }
+.lateral .caja:first-child::before { inset: 7px; border-width: 1.5px; border-radius: 11px; pointer-events: none; }
+.lateral .caja:first-child h2 { margin-bottom: 6px; padding: 0; border: 0; box-shadow: none; color: #fbeccd; font-size: 27px; text-shadow: inherit; }
+.numeros { border-spacing: 0; line-height: 1.3; }
+.numeros th { width: 46px; padding: 3px 12px 3px 0; color: #ffe2a6; font: 40px/1.1 var(--script); text-align: right; text-shadow: 0 -2px 0 rgba(25, 10, 0, .7); }
+.numeros td { font-size: 14.5px; }
+#stack { margin-top: 32px; }
+#stack h2 { margin-bottom: 4px; }
+#stack h3 { margin: 15px 0 8px; font: italic 14px/1.3 Georgia, serif; }
+.b88s { display: flex; flex-wrap: wrap; gap: 8px 9px; }
+.b88 { position: relative; height: 24px; margin-left: 11px; padding: 0 9px 0 12px; border-radius: 0 3px 3px 0; background: linear-gradient(#5b7fa5, #456789); box-shadow: 0 1px 1px rgba(40, 25, 10, .45), inset 0 1px 0 rgba(255, 255, 255, .25); color: #fff; font: bold 12px/24px 'Helvetica Neue', Helvetica, Arial, sans-serif; text-shadow: 0 -1px 0 rgba(0, 20, 50, .55); }
+.b88 svg { display: none; }
+.b88::before { content: ''; position: absolute; left: -12px; top: 0; border: solid transparent; border-width: 12px 12px 12px 0; border-right-color: #50739a; }
+.b88::after { content: ''; position: absolute; left: -1px; top: 10px; width: 5px; height: 5px; border-radius: 50%; background: var(--hoja); box-shadow: inset 0 1px 1px rgba(0, 0, 0, .5); }
+
+/* ---------- Estudios, y el contacto en un anotador amarillo ---------- */
+.abajo { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; margin-top: 42px; align-items: start; }
+.ficha { width: 100%; border-collapse: collapse; }
+.ficha th, .ficha td { padding: 9px 0; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.ficha th { width: 104px; padding-right: 12px; color: #7b2417; font-weight: normal; font-style: italic; overflow-wrap: normal; }
+#formacion tr + tr > * { border-top: 1px solid #d6c7a8; box-shadow: inset 0 1px 0 #fffaf0; }
+#formacion td { font-size: 14px; line-height: 1.5; }
+#contacto { position: relative; rotate: -1deg; margin: 4px -14px 0 0; padding: 0 20px 15px 24px; border-radius: 5px; background: linear-gradient(90deg, transparent 14px, #d9897f 14px 15px, transparent 15px 17px, #d9897f 17px 18px, transparent 18px), linear-gradient(transparent 29px, #a9c3d3 29px) 0 65px / 100% 30px, var(--papel), #fdf3a7; box-shadow: 0 1px 1px rgba(60, 40, 10, .3), 0 5px 14px rgba(60, 40, 10, .4); line-height: 30px; }
+#contacto h2 { margin: 0 -20px 20px -24px; padding: 11px 24px 12px; border: 0; border-radius: 5px 5px 0 0; background: linear-gradient(rgba(0, 0, 0, .05), rgba(0, 0, 0, .35)), var(--cuero); box-shadow: inset 0 1px 0 rgba(255, 225, 185, .45), 0 2px 3px rgba(60, 40, 10, .4); color: #fbeccd; font-size: 27px; text-shadow: 0 -1px 0 rgba(25, 10, 0, .85); }
+#contacto > p { font-size: 14px; }
+#contacto th, #contacto td { padding: 0; }
+#contacto th { width: 76px; }
+#contacto a { color: #17496e; }
+
+/* ---------- Pie, otra vez en la madera ---------- */
+.pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; padding: 40px 10px 4px; color: #f6e3c0; font-size: 13px; text-shadow: 0 -1px 0 rgba(20, 8, 0, .9), 0 0 5px rgba(20, 8, 0, .8); }
+.pie a { color: #ffd98f; }
+
+@media (max-width: 960px) {
+  .cartel__teclas { right: -26px; width: calc(100% - 280px); }
+}
+@media (max-width: 860px) {
+  .cuerpo { grid-template: "datos" "columna" "lateral" / minmax(0, 1fr); gap: 36px; }
+  .caja--datos { margin: 0 auto; width: min(280px, 100%); }
+}
+@media (max-width: 760px) {
+  .cartel { padding-top: 22px; }
+  .cartel__texto { width: min(330px, 100%); height: auto; aspect-ratio: 1; margin: 0 auto; }
+  .cartel__teclas { position: static; display: block; width: calc(100% + 52px); height: 210px; margin: -6px -26px 0; }
+  .menu { flex-wrap: wrap; padding: 7px 0; }
+  .menu a { padding: 7px 13px 8px; font-size: 19px; }
+  main { padding: 46px 20px 28px; }
+  .hago { grid-template-columns: 1fr; }
+  .fila summary { grid-template: "nombre tipo" "cliente para" / 1fr auto; row-gap: 5px; }
+  .fila__detalle { display: block; padding: 22px 16px 24px; background: linear-gradient(transparent 25px, #c3d8e6 25px) 0 24px / 100% 26px, #fffdf5; }
+  .fila__dibujo { margin: 0 auto 20px; }
+  .abajo { grid-template-columns: minmax(0, 1fr); }
+  #contacto { margin: 0 -6px; }
+  .pie { text-align: center; }
+}

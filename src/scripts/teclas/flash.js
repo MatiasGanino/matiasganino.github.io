@@ -11,7 +11,7 @@ export default function flash() {
   const geo = facetada();
   const aristas = new THREE.EdgesGeometry(geo);
   const plano = new THREE.PlaneGeometry(0.74, 0.74);
-  const { grupo, mover } = flotando((t) => {
+  const { grupo, mover, apretar } = flotando((t) => {
     const principal = t.texto === 'MG';
     const cuerpo = new THREE.Mesh(
       geo,
@@ -30,5 +30,5 @@ export default function flash() {
   escena.add(grupo);
   const { camara, encuadrar } = camaraDeFrente();
 
-  return { grupo, camara, mover, medir: (w, h) => encuadrar(w / h), dibujar: (renderer) => renderer.render(escena, camara) };
+  return { grupo, camara, mover, apretar, medir: (w, h) => encuadrar(w / h), dibujar: (renderer) => renderer.render(escena, camara) };
 }

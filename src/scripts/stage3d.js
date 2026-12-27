@@ -1,26 +1,31 @@
 // Las teclas del encabezado. Acá está lo que no cambia (medir, animar, el mouse); cómo se ven depende de la época
 // y cada acabado tiene su archivo en teclas/.
 import * as THREE from 'three';
+import brillo from './teclas/brillo.js';
 import flash from './teclas/flash.js';
 import gif from './teclas/gif.js';
+import { plano } from './teclas/laminas.js';
+import mesa from './teclas/mesa.js';
 
-const ACABADOS = { gif, flash };
+const ACABADOS = { gif, flash, brillo, mesa, plano };
 
 // pixel: en los acabados pixelados, cuántos px de pantalla mide cada píxel del dibujo
 export function createStage(canvas, { acabado = 'gif', reduced = false, pixel } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
-  const puntero = { x: 0, y: 0, haciaX: 0, haciaY: 0 };
+  renderer.shadowMap.enabled = true; // solo trabaja en los acabados con luces que hacen sombra
+  // x, y: el mouse en la ventana, con un poco de retraso · enX, enY: el mouse sobre el dibujo, en el momento
+  const puntero = { x: 0, y: 0, haciaX: 0, haciaY: 0, enX: 9, enY: 9 };
   const hechos = {}; // los acabados que ya se armaron
   let actual;
 
-  function dibujar(t, suavidad = 1) {
-    puntero.x += (puntero.haciaX - puntero.x) * suavidad;
-    puntero.y += (puntero.haciaY - puntero.y) * suavidad;
-    actual.mover(t, puntero);
+  let segundos = 0;
+  function dibujar(dt = 0) {
+    puntero.x += (puntero.haciaX - puntero.x) * (1 - Math.exp(-3.4 * dt));
+    puntero.y += (puntero.haciaY - puntero.y) * (1 - Math.exp(-3.4 * dt));
+    actual.mover(segundos, puntero, dt);
     actual.dibujar(renderer);
   }
 
-  let segundos = 0;
   function medir() {
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
@@ -32,7 +37,7 @@ export function createStage(canvas, { acabado = 'gif', reduced = false, pixel } 
     actual.medir(w, h);
     actual.camara.aspect = w / h;
     actual.camara.updateProjectionMatrix();
-    dibujar(segundos);
+    dibujar();
   }
 
   function acabar(nombre) {
@@ -48,25 +53,29 @@ export function createStage(canvas, { acabado = 'gif', reduced = false, pixel } 
   // Con reduced motion queda el dibujo quieto
   if (reduced) return { acabar };
 
-  window.addEventListener('pointermove', (e) => {
+  const seguir = (e) => {
     puntero.haciaX = (e.clientX / window.innerWidth) * 2 - 1;
     puntero.haciaY = (e.clientY / window.innerHeight) * 2 - 1;
-  });
+    const r = canvas.getBoundingClientRect();
+    puntero.enX = ((e.clientX - r.left) / r.width) * 2 - 1;
+    puntero.enY = 1 - ((e.clientY - r.top) / r.height) * 2;
+  };
+  window.addEventListener('pointermove', seguir);
 
   // Las teclas se pueden apretar
   const rayo = new THREE.Raycaster();
-  const enEl = (e) => {
-    const r = canvas.getBoundingClientRect();
-    rayo.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, 1 - ((e.clientY - r.top) / r.height) * 2), actual.camara);
-    let toque = rayo.intersectObjects(actual.grupo.children)[0]?.object;
-    while (toque && toque.parent !== actual.grupo) toque = toque.parent;
-    return toque;
+  const tocada = () => {
+    rayo.setFromCamera(new THREE.Vector2(puntero.enX, puntero.enY), actual.camara);
+    let pieza = rayo.intersectObjects(actual.grupo.children)[0]?.object;
+    while (pieza && pieza.parent !== actual.grupo) pieza = pieza.parent;
+    return pieza;
   };
   canvas.addEventListener('pointerdown', (e) => {
-    const tecla = enEl(e);
-    if (tecla) tecla.userData.hundida = 0.45;
+    seguir(e);
+    const tecla = tocada();
+    if (tecla) actual.apretar(tecla, segundos);
   });
-  canvas.addEventListener('pointermove', (e) => (canvas.style.cursor = enEl(e) ? 'pointer' : ''));
+  canvas.addEventListener('pointermove', () => (canvas.style.cursor = tocada() ? 'pointer' : ''));
 
   let visible = true;
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
@@ -77,10 +86,8 @@ export function createStage(canvas, { acabado = 'gif', reduced = false, pixel } 
     if (!visible || paso < 1000 / (actual.cuadros ?? 60) - 4) return;
     ultimo = ms;
     segundos = ms / 1000;
-    // El tiempo entre cuadros cambia según el acabado y la pantalla: el rebote y el seguimiento del mouse dependen del tiempo real
-    const cuanto = Math.min(paso, 100) / 1000;
-    actual.grupo.children.forEach(({ userData: u }) => (u.hundida = u.hundida < 0.02 ? 0 : u.hundida * Math.exp(-6 * cuanto)));
-    dibujar(segundos, 1 - Math.exp(-3.4 * cuanto));
+    // El tiempo entre cuadros cambia según el acabado y la pantalla: todo lo que se mueve depende del tiempo real
+    dibujar(Math.min(paso, 100) / 1000);
   });
   return { acabar };
 }
