@@ -51,7 +51,7 @@ button { border: 0; background: none; color: inherit; font: inherit; cursor: poi
 @media (max-width: 860px) {
   .barra { padding: 0; }
   .pasar { position: absolute; right: 0; bottom: 100%; width: auto; margin: 0; padding: 6px 12px 7px; background: #161616; font-size: 12px; }
-  .info { width: 30px; height: 30px; margin: 0 8px 0 4px; }
+  .info { flex: none; width: 30px; height: 30px; margin: 0 8px 0 4px; }
   .regla { display: flex; flex: 1; background: none; }
   .regla label { position: relative; left: auto; flex: 1; width: auto; margin: 0; }
   .regla label::before { left: 50%; }
@@ -63,5 +63,10 @@ button { border: 0; background: none; color: inherit; font: inherit; cursor: poi
   /* ’97 en lugar de 1997 */
   .regla i { font-size: 0; }
   .regla i::before { content: '’'; font-size: 13px; }
+}
+@media (max-width: 360px) {
+  .regla label, .regla i::before { font-size: 12px; }
+  .regla span { padding-inline: 2px; }
+  .info { margin: 0 5px 0 2px; }
 }
 @media print { :host { display: none; } }

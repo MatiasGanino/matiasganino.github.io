@@ -23,6 +23,7 @@ let conFicha = true; // hasta que la cierren
 const mostrarFicha = (si) => {
   fichas.hidden = !si;
   info.setAttribute('aria-expanded', si);
+  root.toggleAttribute('data-ficha', si);
 };
 // Qué acabado llevan las teclas 3D en esta época
 export const teclas = () => actual.dataset.teclas;
@@ -73,38 +74,53 @@ function acomodar() {
 }
 
 // ---------- Cambiar de época sin perder el lugar ----------
-// Las páginas miden muy distinto: se anota qué bloque se estaba leyendo y por qué parte iba, y después se vuelve ahí.
+// Las páginas miden muy distinto: se anota qué se estaba viendo y a qué altura de la pantalla, y después se lo pone ahí.
 // Si no se movió desde el cambio anterior sigue valiendo lo anotado: así, pasando varias épocas seguidas, no se corre
 const main = document.querySelector('main');
+const cartel = document.querySelector('.cartel');
 const bloques = [...filas, ...$$('section', main)]; // primero los proyectos, que son más precisos que su sección
 let lectura = null;
 function medir() {
   // Quién se desplaza: en 2001 no es la página sino el panel del medio
   const caja = getComputedStyle(main).overflowY === 'auto' ? main : document.scrollingElement;
-  const resto = caja.scrollHeight - caja.clientHeight;
-  const comienzo = caja.getBoundingClientRect().top - (caja === main ? main.scrollTop : 0);
-  return { caja, resto, comienzo };
+  const menu = parseFloat(getComputedStyle(caja).scrollPaddingTop) || 0; // en algunas épocas queda fijo arriba
+  const arriba = (caja === main ? main.getBoundingClientRect().top : 0) + menu;
+  return { caja, resto: caja.scrollHeight - caja.clientHeight, arriba, alto: caja.clientHeight - menu };
 }
 function anotarLugar() {
-  const { caja, resto, comienzo } = medir();
-  if (lectura && Math.abs(caja.scrollTop - lectura.quedo) < 3) return;
-  // En las puntas se queda en la punta: arriba de todo o al final
-  lectura = { punta: caja.scrollTop < 60 ? 0 : 1 };
-  if (caja.scrollTop < 60 || caja.scrollTop > resto - 60) return;
-  // El renglón que se lee baja por la pantalla a medida que se avanza: al final de la página es el último
-  const renglon = comienzo + (caja.scrollTop / resto) * caja.scrollHeight;
-  const distancia = (b) => { const r = b.getBoundingClientRect(); return Math.max(r.top - renglon, renglon - r.bottom, 0); };
-  const bloque = bloques.reduce((a, b) => (distancia(b) < distancia(a) ? b : a));
-  const r = bloque.getBoundingClientRect();
-  lectura = { bloque, parte: Math.min(1, Math.max(0, (renglon - r.top) / r.height)) };
+  const { caja, resto, arriba, alto } = medir();
+  const y = caja.scrollTop;
+  if (lectura && lectura.ancho === innerWidth && Math.abs(y - lectura.quedo) < 3) return;
+  lectura = { epoca: root.dataset.epoca, ancho: innerWidth };
+  // En las puntas se queda en la punta. Mientras se ve media cabecera, se está al principio
+  const alFinal = y > resto - 60;
+  if (alFinal || y < Math.max(60, caja === main ? 0 : cartel.offsetHeight / 2)) {
+    Object.assign(lectura, { alFinal, margen: alFinal ? resto - y : y });
+    return;
+  }
+  // Manda lo primero que empieza en la mitad de arriba; si no, lo que cruza el renglón que se está leyendo; si no, lo más
+  // cercano. Lo que en algunas épocas va al costado cuenta solo cuando en la columna principal no hay nada de eso
+  const renglon = arriba + alto * 0.4;
+  let menor = Infinity;
+  bloques.forEach((bloque) => {
+    const r = bloque.getBoundingClientRect();
+    const empieza = r.top > arriba - 12 && r.top < arriba + alto / 2;
+    const lejos = Math.max(r.top - renglon, renglon - r.bottom, 0);
+    const puntos = (empieza ? (r.top - arriba) / alto : lejos ? 2 + lejos / alto : 1) + (bloque.closest('.lateral') ? 1.5 : 0);
+    if (puntos >= menor) return;
+    menor = puntos;
+    const parte = empieza ? 0 : Math.min(1, Math.max(0, (renglon - r.top) / r.height));
+    Object.assign(lectura, { bloque, parte, altura: (r.top + parte * r.height - arriba) / alto });
+  });
 }
 function volverAlLugar() {
-  const { bloque, parte, punta } = lectura;
-  const { caja, resto, comienzo } = medir();
+  const { epoca, margen, alFinal, bloque, parte, altura } = lectura;
+  const { caja, resto, arriba, alto } = medir();
   const r = bloque?.getBoundingClientRect();
-  const avance = bloque ? (r.top + parte * r.height - comienzo) / caja.scrollHeight : punta;
-  caja.scrollTo({ top: avance * resto, behavior: 'instant' });
-  lectura.quedo = caja.scrollTop;
+  const punta = epoca === root.dataset.epoca ? margen : 0; // al volver a la época de la que salió, exacto donde estaba
+  const top = bloque ? caja.scrollTop + r.top + parte * r.height - arriba - altura * alto : alFinal ? resto - punta : punta;
+  caja.scrollTo({ top, behavior: 'instant' });
+  Object.assign(lectura, { quedo: caja.scrollTop, largo: caja.scrollHeight });
 }
 
 // ---------- 2001: la intro que todos salteaban ----------
@@ -129,6 +145,17 @@ function intro() {
   })();
 }
 
+// ---------- 2019: el cartel de cookies ----------
+let aceptadas = false;
+function cookies() {
+  document.querySelector('.cookies')?.remove();
+  if (actual.value !== '2019' || aceptadas) return;
+  const aviso = Object.assign(document.createElement('aside'), { className: 'cookies', ariaLabel: 'Cookies' });
+  aviso.innerHTML = '<p>Esta página no usa cookies, pero en 2019 no podía faltar el cartel.</p><button type="button">Aceptar igual</button>';
+  document.querySelector('.pagina').append(aviso);
+  aviso.querySelector('button').addEventListener('click', () => { aceptadas = true; aviso.remove(); });
+}
+
 let pase = null; // el cambio que se está animando
 async function ir(id, { ficha = conFicha } = {}) {
   if (id === actual.value) return;
@@ -139,7 +166,7 @@ async function ir(id, { ficha = conFicha } = {}) {
   try { hoja = await traer(id); } catch (e) { actual = anterior; acomodar(); return; }
   if (actual.value !== id) return; // mientras cargaba eligieron otra
 
-  const cambiar = () => {
+  const cambiar = async () => {
     anotarLugar();
     $$('link[data-epoca]').forEach((l) => (l.media = l === hoja ? 'all' : 'not all'));
     root.dataset.epoca = id;
@@ -152,14 +179,14 @@ async function ir(id, { ficha = conFicha } = {}) {
     dispatchEvent(new CustomEvent('epoca', { detail: id }));
     volverAlLugar();
     intro();
+    cookies();
+    // Se le da un momento a la tipografía de esa época: así no aparece cambiando de letra, y el lugar se corrige con la definitiva
+    await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]);
+    if (medir().caja.scrollHeight !== lectura.largo) volverAlLugar();
   };
   if (!document.startViewTransition || quieto.matches) return cambiar();
   root.dataset.hacia = opciones.indexOf(actual) > opciones.indexOf(anterior) ? 'adelante' : 'atras';
-  const este = document.startViewTransition(async () => {
-    cambiar();
-    // Se le da un momento a la tipografía de esa época, para que no aparezca cambiando de letra
-    await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 350))]);
-  });
+  const este = document.startViewTransition(cambiar);
   pase = este;
   este.finished.catch(() => {}).then(() => { if (pase === este) pase = null; });
 }
@@ -220,6 +247,7 @@ pasar.addEventListener('click', () => {
 
 acomodar();
 intro();
+cookies();
 mostrarFicha(!actual.defaultChecked); // si se entra directo a otra época, se cuenta cuál es
 // Las demás hojas se bajan cuando el navegador no tiene nada que hacer, así el cambio es instantáneo
 (window.requestIdleCallback ?? setTimeout)(() => opciones.forEach((o) => traer(o.value).catch(() => {})));

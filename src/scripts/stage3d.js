@@ -4,11 +4,12 @@ import * as THREE from 'three';
 import brillo from './teclas/brillo.js';
 import flash from './teclas/flash.js';
 import gif from './teclas/gif.js';
+import isometrico from './teclas/isometrico.js';
 import { papel, plano } from './teclas/laminas.js';
 import mesa from './teclas/mesa.js';
 import vidrio from './teclas/vidrio.js';
 
-const ACABADOS = { gif, flash, brillo, mesa, plano, papel, vidrio };
+const ACABADOS = { gif, flash, brillo, mesa, plano, papel, isometrico, vidrio };
 
 // pixel: en los acabados pixelados, cuántos px de pantalla mide cada píxel del dibujo
 export function createStage(canvas, { acabado = 'gif', reduced = false, pixel } = {}) {
@@ -31,7 +32,7 @@ export function createStage(canvas, { acabado = 'gif', reduced = false, pixel } 
     const { clientWidth, clientHeight } = canvas;
     if (!clientWidth || !clientHeight) return;
     // En el celular las teclas son más chicas: con el píxel fino se siguen leyendo las letras
-    const escala = actual.pixelado ? 1 / (pixel ?? (clientWidth < 440 ? 1 : 2)) : Math.min(devicePixelRatio, 2);
+    const escala = actual.pixelado ? 1 / (pixel ?? (clientWidth < 440 ? 1 : 2)) : Math.min(Math.max(devicePixelRatio, actual.nitidez ?? 1), 2);
     const w = Math.round(clientWidth * escala);
     const h = Math.round(clientHeight * escala);
     renderer.setSize(w, h, false);

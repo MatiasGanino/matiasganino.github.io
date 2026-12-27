@@ -12,6 +12,7 @@ import css2007 from '../styles/epocas/2007.css?url';
 import css2011 from '../styles/epocas/2011.css?url';
 import css2013 from '../styles/epocas/2013.css?url';
 import css2015 from '../styles/epocas/2015.css?url';
+import css2019 from '../styles/epocas/2019.css?url';
 import cssHoy from '../styles/epocas/hoy.css?url';
 
 export const inicial = '2004';
@@ -72,6 +73,13 @@ export const epocas = [
     tecnica: 'Papel y tinta digitales',
     texto: 'Google devolvió la profundidad: hojas de papel apiladas, con una sombra que dice cuál está más arriba, y un botón redondo que flota por encima de todas.',
     fuente: { titulo: 'Google, Material Design en la app del I/O 2014', url: 'https://android-developers.googleblog.com/2014/08/material-design-in-2014-google-io-app.html' },
+  },
+  {
+    id: '2019', anio: 2019, css: css2019, teclas: 'isometrico', color: '#ffffff', abiertos: true,
+    nombre: 'Startup',
+    tecnica: 'Dibujos vectoriales, manchas y ondas',
+    texto: 'Gente de piel azul, cabeza chiquita y brazos larguísimos: el estilo se hizo famoso con Facebook, en 2017, y lo copió medio mundo. Y desde la ley europea de 2018, el cartel de cookies.',
+    fuente: { titulo: 'Webflow, «Personas azules y extremidades largas»', url: 'https://webflow.com/es/blog/corporate-memphis' },
   },
   {
     id: 'hoy', anio: new Date().getFullYear(), css: cssHoy, teclas: 'vidrio', color: '#f4f5fa', noche: '#07080d',

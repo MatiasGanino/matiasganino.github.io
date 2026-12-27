@@ -136,6 +136,9 @@ h2 { margin-bottom: 40px; font-size: 54px; font-weight: 300; line-height: 1.1; t
 
 .pie { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 26px; padding: 40px 24px 44px; background: var(--noche); color: #ecf0f1; font-size: 16px; text-align: center; }
 .pie a { color: #1abc9c; }
+/* El color del pie sigue hasta abajo de todo, por detrás de la barra de épocas */
+html.js body { padding-bottom: 0; }
+.js .pie { border-bottom: var(--barra) solid transparent; }
 
 @media (max-width: 900px) {
   .hago { grid-template-columns: 1fr 1fr; gap: 46px 30px; }

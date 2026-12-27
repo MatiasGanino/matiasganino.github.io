@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" fill="none" stroke-linecap="round">
+  <!-- La misma ventana, con lo que tiene un backoffice: el menú al costado y una tabla -->
+  <rect width="440" height="300" rx="16" fill="#fff"/>
+  <path d="M16 0h408a16 16 0 0 1 16 16v24H0V16A16 16 0 0 1 16 0z" fill="#dcd8ff"/>
+  <circle cx="22" cy="20" r="5.5" fill="#ff6b6b"/>
+  <circle cx="40" cy="20" r="5.5" fill="#ffc84a"/>
+  <circle cx="58" cy="20" r="5.5" fill="#23c4a7"/>
+  <rect x="84" y="11" width="196" height="18" rx="9" fill="#fff"/>
+  <path d="M0 40h96v260H16a16 16 0 0 1-16-16z" fill="#1c1b4b"/>
+  <circle cx="26" cy="68" r="9" fill="#ffc84a"/>
+  <path d="M46 68h30" stroke="#fff" stroke-width="7"/>
+  <rect x="10" y="94" width="76" height="24" rx="8" fill="#3a37a0"/>
+  <path d="M22 106h44M22 134h36M22 158h48M22 182h32M22 206h42" stroke="#a9a4f5" stroke-width="6"/>
+  <path d="M124 80h84" stroke="#1c1b4b" stroke-width="12"/>
+  <path d="M122 104h112" stroke="#dcd8ff" stroke-width="7"/>
+  <rect x="116" y="178" width="300" height="24" rx="8" fill="#eceaff"/>
+  <path d="M130 190h46M220 190h36M310 190h28" stroke="#8d85e0" stroke-width="6"/>
+  <path d="M130 218h62M220 218h50M130 244h48M220 244h64M130 270h56M220 270h42" stroke="#dcd8ff" stroke-width="7"/>
+  <path d="M116 231h300M116 257h300" stroke="#f0eeff" stroke-width="2"/>
+  <g stroke-width="11">
+    <path d="M314 218h28" stroke="#5fdcc4"/>
+    <path d="M314 244h28" stroke="#ffd98a"/>
+    <path d="M314 270h28" stroke="#5fdcc4"/>
+  </g>
+  <path d="M376 218h26M376 244h26M376 270h26" stroke="#c9c4ff" stroke-width="7"/>
+</svg>

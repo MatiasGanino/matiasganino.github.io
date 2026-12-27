@@ -146,6 +146,9 @@ h2 { margin-bottom: 16px; font-size: 24px; font-weight: 400; line-height: 32px; 
 
 .pie { display: flex; flex-wrap: wrap; gap: 0 32px; padding: 24px var(--lado); background: #424242; color: #bdbdbd; }
 .pie a { color: #fff; }
+/* El color del pie sigue hasta abajo de todo, por detrás de la barra de épocas */
+html.js body { padding-bottom: 0; }
+.js .pie { border-bottom: var(--barra) solid transparent; }
 
 @media (max-width: 1000px) {
   .cartel__texto { max-width: 360px; }

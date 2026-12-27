@@ -129,15 +129,15 @@ h2 { font-size: 15px; font-weight: 500; line-height: 24px; letter-spacing: -.01e
 .hago .dibujo { margin-bottom: 40px; }
 
 /* ---------- Proyectos: el abierto ocupa cuatro lugares y los otros se acomodan alrededor ---------- */
-.grilla { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-flow: dense; gap: 16px; }
-.fila { --c: #f59a23; --d: #e0442e; transition: border-color .25s; }
+.grilla { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: dense; gap: 16px; }
+.fila { --c: #f59a23; --d: #e0442e; grid-column: span 2; transition: border-color .25s; }
 .fila:nth-of-type(2) { --c: #10b3a3; --d: #1f7ae0; }
 .fila:nth-of-type(3) { --c: #f0559f; --d: #7c4dff; }
 .fila:nth-of-type(4) { --c: #8a5cff; --d: #3f6bff; }
 .fila:nth-of-type(5) { --c: #2f8dff; --d: #10b3a3; }
 .fila:nth-of-type(6) { --c: #6d6cff; --d: #d13fa0; }
 .fila:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); }
-.fila[open] { grid-column: span 2; grid-row: span 2; }
+.fila[open] { grid-column: span 4; grid-row: span 2; }
 .fila summary { position: relative; display: grid; grid-template: "icono tipo para" auto "nombre nombre nombre" 1fr "cliente cliente cliente" auto / 1fr auto auto; gap: 0 6px; min-height: max(100%, 214px); padding: 24px; list-style: none; cursor: pointer; }
 .fila summary::-webkit-details-marker { display: none; }
 .fila summary:focus-visible { outline-offset: -6px; border-radius: 28px; }
@@ -204,12 +204,30 @@ h2 { font-size: 15px; font-weight: 500; line-height: 24px; letter-spacing: -.01e
 }
 @keyframes entrar { from { opacity: 0; transform: translateY(46px) scale(.97); } }
 
+/* La grilla cierra sin huecos con cualquier combinación de abiertos. Con uno o dos, cada uno crece desde su lugar y los
+   cerrados lo rodean. Con tres o más ya no alcanzan: cada abierto ocupa todo el ancho y los cerrados se estiran si hace falta */
+@media (min-width: 1001px) {
+  @supports selector(:has(a)) {
+    .fila[open] { grid-column: 3 / -1; grid-row: 1 / span 2; }
+    .fila:nth-of-type(3n + 1)[open] { grid-column: 1 / span 4; }
+    .fila:nth-of-type(n + 4)[open] { grid-row: 2 / span 2; }
+    .fila[open]:has(~ [open]) { grid-row: 1 / span 2; }
+    .fila[open] ~ .fila[open] { grid-row: 3 / span 2; }
+  }
+  .grilla:has([open] ~ [open] ~ [open]) .fila[open] { grid-column: 1 / -1; grid-row: auto; }
+  .grilla:has([open] ~ [open] ~ [open]) .fila__detalle { grid-template-columns: minmax(0, 1fr) 36%; gap: 48px; }
+  .grilla:has([open] ~ [open] ~ [open] ~ [open]) .fila:not([open]) { grid-column: span 3; }
+  .grilla:has([open] ~ [open] ~ [open] ~ [open] ~ [open]) .fila:not([open]) { grid-column: 1 / -1; }
+}
 @media (max-width: 1000px) {
   #perfil, .lateral .caja:first-child { grid-column: 1 / -1; }
   .numeros { margin: 14px 0 0; }
   .numeros tbody { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .hago, .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .fila[open] { grid-row: auto; }
+  .fila { grid-column: auto; }
+  .fila[open] { grid-column: 1 / -1; grid-row: auto; }
+  /* Si los cerrados son impares, el último se estira */
+  .fila:nth-child(odd of .fila:not([open])):nth-last-child(1 of .fila:not([open])) { grid-column: 1 / -1; }
 }
 @media (max-width: 760px) {
   .pagina { gap: 12px; padding: 142px 12px 28px; }

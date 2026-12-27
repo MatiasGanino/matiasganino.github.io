@@ -19,6 +19,7 @@
     "@fontsource/lato": "^6.0.0",
     "@fontsource/lobster": "^6.0.0",
     "@fontsource/michroma": "^6.0.0",
+    "@fontsource/poppins": "^6.0.0",
     "@fontsource/roboto": "^6.0.0",
     "@fontsource/silkscreen": "^6.0.0",
     "astro": "^7.4.0",

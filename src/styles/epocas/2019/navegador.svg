@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 300" fill="none" stroke-linecap="round">
+  <!-- Una ventana del navegador, vacía: el ícono de cada proyecto va arriba a la derecha y el botón abajo del texto (2019.css) -->
+  <rect width="440" height="300" rx="16" fill="#fff"/>
+  <path d="M16 0h408a16 16 0 0 1 16 16v24H0V16A16 16 0 0 1 16 0z" fill="#dcd8ff"/>
+  <circle cx="22" cy="20" r="5.5" fill="#ff6b6b"/>
+  <circle cx="40" cy="20" r="5.5" fill="#ffc84a"/>
+  <circle cx="58" cy="20" r="5.5" fill="#23c4a7"/>
+  <rect x="84" y="11" width="196" height="18" rx="9" fill="#fff"/>
+  <path d="M34 80h104" stroke="#1c1b4b" stroke-width="13"/>
+  <path d="M32 106h140M32 124h112" stroke="#dcd8ff" stroke-width="8"/>
+  <g fill="#f3f1ff">
+    <rect x="26" y="204" width="118" height="70" rx="10"/>
+    <rect x="161" y="204" width="118" height="70" rx="10"/>
+    <rect x="296" y="204" width="118" height="70" rx="10"/>
+  </g>
+  <g stroke="#c9c4ff" stroke-width="6">
+    <path d="M70 226h54M70 242h38M205 226h54M205 242h30M340 226h54M340 242h42"/>
+  </g>
+  <circle cx="50" cy="234" r="11" fill="#ff8f83"/>
+  <circle cx="185" cy="234" r="11" fill="#ffc84a"/>
+  <circle cx="320" cy="234" r="11" fill="#5fdcc4"/>
+</svg>

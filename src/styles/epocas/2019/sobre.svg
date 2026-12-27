@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Mancha -->
+  <path d="M78 98C130 28 246 30 312 84c62 50 70 150 24 216-50 72-164 84-232 42C32 298 22 172 78 98z" fill="#7a6dff"/>
+  <!-- Pierna de atrás, estirada -->
+  <path d="M178 254C150 300 118 318 58 300" stroke="#1c1b4b" stroke-width="38"/>
+  <path d="M64 280l-12 40c-1 4-4 5-8 4l-6-2c-3-1-4-3-4-7 1-20-6-34-6-48 0-6 6-8 10-4 6 8 14 14 26 17z" fill="#ffc84a"/>
+  <!-- Brazo de atrás -->
+  <path d="M176 152C136 154 104 176 92 218" stroke="#e25555" stroke-width="27"/>
+  <circle cx="90" cy="226" r="13" fill="#8fd0ff"/>
+  <!-- Pierna de adelante -->
+  <path d="M196 256C262 238 296 250 290 282c-6 30-30 50-44 88" stroke="#2b2880" stroke-width="40"/>
+  <path d="M228 366l38 12c-2 6-3 10-5 15-2 4-4 5-8 4l-56-17c-5-2-5-8 0-9 10-2 20 2 31-5z" fill="#ffc84a"/>
+  <!-- Cuerpo -->
+  <path d="M190 128c-22 8-30 60-34 112-1 16 6 28 24 30l24 2c18 2 26-6 30-22 12-46 22-96 6-114-12-14-34-14-50-8z" fill="#ff6b6b"/>
+  <!-- Cuello, cabeza y pelo -->
+  <path d="M220 104l-6 28" stroke="#63b3f2" stroke-width="20"/>
+  <circle cx="226" cy="84" r="23" fill="#8fd0ff"/>
+  <path d="M206 72c4-24 38-28 46-8 8 14 0 26-8 26-4-12-10-18-38-18z" fill="#1c1b4b"/>
+  <path d="M208 70c-20-2-34 8-46 26 14 2 34-2 46-16z" fill="#1c1b4b"/>
+  <!-- El sobre y el brazo que lo lleva -->
+  <g transform="rotate(12 318 60)">
+    <rect x="258" y="22" width="116" height="78" rx="10" fill="#fff"/>
+    <path d="M264 32l52 38 52-38" stroke="#c9c4ff" stroke-width="7"/>
+    <circle cx="372" cy="24" r="17" fill="#ffc84a"/>
+    <path d="M372 16v9M372 32v.1" stroke="#1c1b4b" stroke-width="5"/>
+  </g>
+  <path d="M232 154C286 176 320 150 306 104" stroke="#ff8f83" stroke-width="29"/>
+  <circle cx="305" cy="96" r="14" fill="#8fd0ff"/>
+</svg>

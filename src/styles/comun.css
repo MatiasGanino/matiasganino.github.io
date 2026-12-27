@@ -8,10 +8,10 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* Sin JavaScript no va lo que no podría funcionar; sin WebGL, tampoco las teclas */
 html:not(.js) :is(.js-theme, .js-todos, .js-copy, .cartel__teclas), .cartel__teclas.is-off { display: none; }
 
-/* Lugar para la barra de épocas, que queda fija abajo */
-.js { scroll-padding-bottom: 60px; }
-.js body { padding-bottom: 46px; }
-@media (max-width: 860px) { .js body { padding-bottom: 76px; } } /* ahí la barra tiene una pestañita arriba */
+/* Lugar para la barra de épocas, que queda fija abajo. En pantallas angostas tiene una pestañita arriba */
+.js { --barra: 46px; scroll-padding-bottom: 60px; }
+@media (max-width: 860px) { .js { --barra: 76px; } }
+.js body { padding-bottom: var(--barra); }
 .epocas { view-transition-name: epocas; }
 
 /* El cambio de época: la página nueva tapa a la anterior, hacia la derecha si se avanza en el tiempo y al revés si se vuelve */

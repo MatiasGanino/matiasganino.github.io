@@ -1,0 +1,257 @@
+/* 2019, la página de una startup: dibujos de gente azul con brazos larguísimos, manchas de color, ondas entre secciones,
+   letra redonda, botones con forma de pastilla y sombras muy difusas. Los dibujos están en la carpeta 2019/. */
+@import '@fontsource/poppins/latin-400.css';
+@import '@fontsource/poppins/latin-500.css';
+@import '@fontsource/poppins/latin-600.css';
+@import '@fontsource/poppins/latin-700.css';
+@import '../siluetas.css';
+
+:root {
+  --tinta: #1c1b4b;
+  --gris: #5b5a7d;
+  --violeta: #5b4cf0;
+  --lila: #eceaff;
+  --nieve: #f6f5ff;
+  --boton: linear-gradient(100deg, #5b4cf0, #7d4fe8);
+  --sombra: 0 24px 56px -18px rgba(60, 48, 170, .24);
+  --lado: max(24px, (100% - 1140px) / 2);
+  --onda-abajo: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 40c140-26 220-36 400-12S730 98 960 88s330-54 480-34V0H0z'/%3E%3C/svg%3E");
+  --onda: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 100' preserveAspectRatio='none'%3E%3Cpath d='M0 46C190 96 330 92 540 52S880-14 1090 14s250 66 350 40v46H0z'/%3E%3C/svg%3E");
+}
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #fff; color: var(--gris); font: 16px/1.75 Poppins, 'Segoe UI', Helvetica, Arial, sans-serif; }
+p, ul, dl, dd, table, h1, h2, h3 { margin: 0; }
+ul { padding: 0; list-style: none; }
+a { color: var(--violeta); font-weight: 500; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 4px; }
+b { color: var(--tinta); font-weight: 600; }
+:focus-visible { outline: 3px solid #ffb020; outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--violeta); color: #fff; }
+.menu__tema, .bajar__trazo, .grilla__cab, .grilla__pie, .b88 svg { display: none; }
+
+/* La página entera es una grilla de dos columnas con márgenes; las secciones con fondo la ocupan de punta a punta */
+.pagina { position: relative; display: grid; grid-template-columns: var(--lado) minmax(0, 5fr) minmax(0, 6fr) var(--lado); overflow: hidden; }
+.cartel, main, .cuerpo, .columna, .lateral, .abajo { display: contents; }
+section, .pie { grid-column: 1 / -1; padding-inline: var(--lado); }
+h2 { color: var(--tinta); font-size: 42px; font-weight: 700; line-height: 1.2; letter-spacing: -.02em; }
+
+/* ---------- Menú ---------- */
+.menu { position: absolute; z-index: 5; top: 26px; left: var(--lado); right: var(--lado); display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.menu::before { content: 'MG'; content: 'MG' / ''; display: grid; place-items: center; width: 52px; height: 48px; margin-right: auto; border-radius: 58% 42% 46% 54% / 52% 60% 40% 48%; background: var(--boton); color: #fff; font-weight: 700; letter-spacing: -.03em; }
+.menu a { padding: 9px 17px; border-radius: 99px; color: var(--tinta); font-size: 15px; line-height: 24px; white-space: nowrap; }
+.menu a:hover { color: var(--violeta); text-decoration: none; }
+.menu a:last-of-type { margin-left: 8px; padding-inline: 24px; background: #fff; box-shadow: 0 10px 26px -8px rgba(60, 48, 170, .34); color: var(--violeta); transition: transform .25s, box-shadow .25s; }
+.menu a:last-of-type:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -8px rgba(60, 48, 170, .42); }
+
+/* ---------- Portada: el texto a la izquierda y el dibujo a la derecha ---------- */
+.cartel__texto { grid-area: 1 / 2; align-self: end; padding: 148px 12px 0 0; }
+.cartel h1 { color: var(--tinta); font-size: 66px; font-weight: 700; line-height: 1.06; letter-spacing: -.035em; }
+.cartel__roles { margin-top: 20px; color: var(--violeta); font-size: 20px; font-weight: 500; line-height: 1.5; text-wrap: balance; }
+.cartel__bajada { max-width: 440px; margin-top: 12px; font-size: 18px; }
+/* La mancha, con las puntas distintas en cada esquina: se deforma sola */
+.pagina::before { content: ''; grid-area: 1 / 3 / 3 / 5; width: 124%; height: 112%; margin: -40px 0 0 1%; border-radius: 38% 62% 34% 66% / 56% 40% 60% 44%; background: linear-gradient(200deg, #dfdbff, #f3f1ff 70%); animation: mancha 16s ease-in-out infinite alternate; }
+@keyframes mancha { to { border-radius: 58% 42% 56% 44% / 42% 58% 42% 58%; } }
+.cartel__teclas { position: relative; grid-area: 1 / 3 / 3 / 4; align-self: center; width: 100%; aspect-ratio: 60 / 52; margin-top: 84px; }
+/* La persona: el dedo cae justo sobre la tecla QA, y las medidas van en proporción al dibujo para que siga cayendo ahí.
+   El brazo va aparte y gira desde el hombro cuando la tecla baja (--dedo lo pone isometrico.js) */
+.pagina::after, .cartel::after { content: ''; position: relative; grid-area: 1 / 3 / 3 / 4; align-self: center; justify-self: end; width: 34%; aspect-ratio: 270 / 430; margin-top: 84px; translate: -1% 3%; background: url('./2019/teclado.svg') center / contain no-repeat; pointer-events: none; }
+.cartel::after { z-index: 1; background-image: url('./2019/brazo.svg'); transform-origin: 50.4% 29.3%; transform: rotate(calc(var(--dedo, 0) * -9deg)); }
+
+.caja--datos { position: relative; grid-area: 2 / 2; align-self: start; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; padding: 30px 0 90px; }
+.bajar a { display: flex; align-items: center; gap: 10px; height: 58px; padding: 0 30px 0 26px; border-radius: 99px; background: var(--boton); box-shadow: 0 18px 32px -10px rgba(91, 76, 240, .6); color: #fff; transition: transform .25s, box-shadow .25s; }
+.bajar a:hover { transform: translateY(-3px); box-shadow: 0 24px 38px -10px rgba(91, 76, 240, .7); text-decoration: none; }
+.bajar a:focus-visible, .menu a:focus-visible { border-radius: 99px; }
+.bajar .dibujo { font-size: 20px; }
+.datos { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.datos li { display: flex; align-items: center; gap: 9px; color: var(--violeta); }
+.datos .dibujo { font-size: 19px; }
+.datos a { color: var(--tinta); }
+.estado { order: 1; display: flex; align-items: center; gap: 14px; width: 100%; margin-top: 18px; font-size: 14px; line-height: 21px; }
+.estado .dibujo { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: #ffc84a; box-shadow: 0 0 0 4px #fff, 0 8px 20px 2px rgba(60, 48, 170, .25); color: var(--tinta); font-size: 24px; }
+.estado b { font-size: 15px; }
+.estado i { font-style: normal; }
+
+/* ---------- Quién soy ---------- */
+#perfil { display: grid; grid-template: "dibujo titulo" 1fr "dibujo texto" 1.4fr / 11fr 12fr; gap: 14px 72px; padding-block: 64px 40px; }
+#perfil::before { content: ''; grid-area: dibujo; aspect-ratio: 460 / 400; background: url('./2019/sillon.svg') center / contain no-repeat; }
+#perfil h2 { align-self: end; }
+.perfil { font-size: 18px; line-height: 1.85; }
+
+/* Los números, que siempre eran tres */
+.lateral .caja:first-child { display: grid; grid-template-columns: 1fr 3.2fr; align-items: center; margin: 24px var(--lado) 74px; padding: 32px 12px 30px 44px; border-radius: 28px; background: #fff; box-shadow: var(--sombra), 0 0 0 1px rgba(91, 76, 240, .06); }
+.lateral .caja:first-child h2 { font-size: 30px; }
+.numeros { display: block; }
+.numeros tbody { display: grid; grid-template-columns: repeat(3, 1fr); }
+.numeros tr { display: block; padding: 0 20px; border-left: 1px solid #e4e1fb; text-align: center; }
+.numeros th, .numeros td { display: block; padding: 0; }
+.numeros th { color: var(--violeta); font-size: 64px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
+.numeros tr:nth-child(2) th { color: #e24a4e; }
+.numeros tr:nth-child(3) th { color: #0f8a74; }
+
+/* ---------- Qué hago: cuatro tarjetas sobre una onda ---------- */
+#especialidades { --recorte: var(--onda) top / 100% 90px no-repeat, linear-gradient(#000, #000) 0 89px / 100% calc(100% - 178px) no-repeat, var(--onda-abajo) bottom / 100% 90px no-repeat; order: 1; padding-block: 128px 140px; background: var(--nieve); -webkit-mask: var(--recorte); mask: var(--recorte); }
+#especialidades h2, #proyectos h2 { margin-bottom: 52px; text-align: center; }
+.hago { display: grid; grid-template-columns: repeat(4, 1fr); gap: 26px; }
+.hago > div { --c: #5b4cf0; --f: #e6e3ff; padding: 32px 26px 30px; border-radius: 24px; background: #fff; box-shadow: var(--sombra); transition: transform .3s, box-shadow .3s; }
+.hago > div:hover { transform: translateY(-8px); box-shadow: 0 34px 64px -18px rgba(60, 48, 170, .34); }
+.hago > div:nth-child(2) { --c: #0f9c84; --f: #d5f6ef; }
+.hago > div:nth-child(3) { --c: #ee5254; --f: #ffe3e0; }
+.hago > div:nth-child(4) { --c: #d98a00; --f: #fff1cf; }
+.hago .dibujo { display: grid; place-items: center; width: 78px; height: 72px; margin-bottom: 22px; border-radius: 58% 42% 46% 54% / 52% 60% 40% 48%; background: var(--f); color: var(--c); font-size: 36px; }
+.hago > div:nth-child(even) .dibujo { border-radius: 44% 56% 58% 42% / 60% 46% 54% 40%; }
+.hago dt { color: var(--tinta); font-size: 19px; font-weight: 600; line-height: 1.4; }
+.hago dd { margin-top: 8px; font-size: 15px; line-height: 1.7; }
+
+/* ---------- Proyectos: texto y dibujo, y al siguiente se dan vuelta ---------- */
+#proyectos { order: 1; padding-block: 60px 20px; }
+.fila { --c: #ee5254; --f: #ffe3e0; position: relative; align-content: center; min-height: 430px; padding: 26px 0 26px 54%; }
+.fila + .fila { margin-top: 64px; }
+.fila:nth-of-type(even) { padding: 26px 54% 26px 0; }
+.fila:nth-of-type(2) { --c: #0f9c84; --f: #d5f6ef; }
+.fila:nth-of-type(3) { --c: #e0528f; --f: #ffe2ef; }
+.fila:nth-of-type(4) { --c: #5b4cf0; --f: #e6e3ff; }
+.fila:nth-of-type(5) { --c: #2478e0; --f: #dcecff; }
+.fila:nth-of-type(6) { --c: #d98a00; --f: #fff1cf; }
+.fila summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; list-style: none; pointer-events: none; }
+.fila summary::-webkit-details-marker { display: none; }
+.fila summary .dibujo { display: none; }
+.fila h3 { order: 1; width: 100%; margin-top: 12px; color: var(--tinta); font-size: 32px; font-weight: 700; line-height: 1.25; letter-spacing: -.02em; }
+.fila__cliente { order: 2; width: 100%; margin-top: 4px; font-weight: 500; }
+.fila__tipo, .fila__para { padding: 3px 14px; border-radius: 99px; background: var(--f); color: var(--tinta); font-size: 13px; font-weight: 500; line-height: 22px; }
+.fila__tipo i { font-style: normal; }
+.fila__detalle { padding-top: 14px; }
+.fila__detalle ul { margin: 16px 0; }
+.fila__detalle li { position: relative; padding-left: 36px; }
+.fila__detalle li + li { margin-top: 8px; }
+/* La lista con tildes, en lugar de puntos */
+.fila__detalle li::before { content: ''; position: absolute; left: 0; top: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--c); }
+.fila__detalle li::after { content: ''; position: absolute; left: 8px; top: 7px; width: 6px; height: 10px; border: solid #fff; border-width: 0 2px 2px 0; rotate: 42deg; }
+.fila__stack { font-size: 14.5px; }
+/* El proyecto, adentro de un navegador o de un celular */
+.fila__dibujo { position: absolute; inset: 0 54% 0 0; display: grid; place-items: center; }
+.fila:nth-of-type(even) .fila__dibujo { inset: 0 0 0 54%; }
+.fila__dibujo::before { content: ''; position: absolute; width: 94%; max-width: 480px; aspect-ratio: 48 / 42; border-radius: 62% 38% 46% 54% / 48% 56% 44% 52%; background: var(--f); }
+.fila:nth-of-type(3n + 2) .fila__dibujo::before { border-radius: 40% 60% 58% 42% / 56% 42% 58% 44%; rotate: 8deg; }
+.fila__dibujo .dibujo { position: relative; display: block; width: 88%; max-width: 440px; aspect-ratio: 440 / 300; border-radius: 16px; background: url('./2019/navegador.svg') center / 100% 100% no-repeat; box-shadow: 0 36px 60px -20px rgba(40, 32, 120, .36); color: var(--c); }
+.fila__dibujo .dibujo::before { position: absolute; left: 53.5%; top: 21%; width: 40%; height: 40%; }
+.fila__dibujo .dibujo::after { content: ''; position: absolute; left: 5.9%; top: 48.7%; width: 21%; height: 9.4%; border-radius: 99px; background: linear-gradient(#fff, #fff) center / 52% 5px no-repeat, currentColor; }
+.fila__dibujo--muni .dibujo { background-image: url('./2019/panel.svg'); }
+.fila__dibujo--muni .dibujo::before { left: 62%; top: 18%; width: 30%; height: 36%; }
+.fila__dibujo--muni .dibujo::after { left: 26.6%; top: 42.4%; width: 17%; height: 8.6%; }
+.fila__dibujo--apps .dibujo { width: 196px; aspect-ratio: 1 / 2; border-radius: 34px; background-image: url('./2019/telefono.svg'); }
+.fila__dibujo--apps .dibujo::before { left: 27%; top: 15%; width: 46%; height: 28%; }
+.fila__dibujo--apps .dibujo::after { left: 25%; top: 86.5%; width: 50%; height: 6.5%; }
+
+/* ---------- Tecnologías y estudios ---------- */
+#stack, #formacion { order: 2; padding: 96px 0 110px; }
+#stack { grid-column: 2; padding-right: 56px; }
+#formacion { grid-column: 3; }
+#stack h2, #formacion h2 { font-size: 34px; }
+#stack h3 { margin: 24px 0 10px; color: var(--tinta); font-size: 15px; font-weight: 600; line-height: 1.5; }
+.b88s { display: flex; flex-wrap: wrap; gap: 9px; }
+.b88 { padding: 6px 16px; border-radius: 99px; background: var(--lila); color: #3f32b8; font-size: 14px; font-weight: 500; line-height: 22px; }
+.ficha { display: block; }
+.ficha tbody, .ficha tr, .ficha th, .ficha td { display: block; padding: 0; text-align: left; overflow-wrap: anywhere; }
+#formacion tbody { display: grid; gap: 16px; margin-top: 28px; }
+#formacion tr { padding: 18px 26px 20px; border-radius: 20px; box-shadow: var(--sombra), 0 0 0 1px rgba(91, 76, 240, .06); }
+#formacion th { color: var(--violeta); font-size: 14px; font-weight: 600; }
+#formacion td { font-size: 15px; line-height: 1.6; }
+#formacion td b { font-size: 16.5px; }
+
+/* ---------- Contacto: la onda violeta del final ---------- */
+#contacto { --recorte: var(--onda) top / 100% 110px no-repeat, linear-gradient(#000, #000) 0 109px / 100% 100% no-repeat; order: 3; position: relative; padding-block: 178px 96px; background: linear-gradient(105deg, #4a3cdc, #6f4fe6); color: #fff; -webkit-mask: var(--recorte); mask: var(--recorte); }
+#contacto::after { content: ''; position: absolute; right: calc(var(--lado) + 10px); top: 128px; bottom: 44px; width: 42%; max-width: 430px; background: url('./2019/sobre.svg') center / contain no-repeat; }
+#contacto > * { position: relative; max-width: 540px; }
+#contacto h2 { color: #fff; font-size: 48px; }
+#contacto > p { margin: 12px 0 26px; font-size: 18px; }
+#contacto tr { display: flex; gap: 18px; padding: 12px 0; border-top: 1px solid rgba(255, 255, 255, .22); }
+#contacto th { flex: 0 0 84px; font-weight: 400; overflow-wrap: normal; }
+#contacto td { min-width: 0; font-weight: 500; }
+#contacto a { color: #fff; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .5); text-underline-offset: 5px; }
+.textual { margin-left: 8px; padding: 4px 16px; border: 0; border-radius: 99px; background: #fff; color: #4536c4; font: 500 13px/22px Poppins, 'Segoe UI', Helvetica, Arial, sans-serif; cursor: pointer; }
+.textual:hover { background: var(--lila); }
+
+.pie { order: 4; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; padding-block: 34px 38px; background: var(--tinta); color: #c4c1ea; font-size: 14px; }
+.pie a, .pie b { color: #fff; }
+/* El color del pie sigue hasta abajo de todo, por detrás de la barra de épocas */
+html.js body { padding-bottom: 0; }
+.js .pie { border-bottom: var(--barra) solid transparent; }
+
+/* El cartel de cookies (lo pone epocas.js) */
+.cookies { position: fixed; z-index: 20; left: 24px; bottom: 70px; display: grid; grid-template: "galleta texto" auto "galleta boton" auto / 54px 1fr; gap: 12px 18px; width: 408px; max-width: calc(100vw - 32px); padding: 22px 24px 22px 22px; border-radius: 22px; background: #fff; box-shadow: 0 24px 64px -10px rgba(28, 27, 75, .42), 0 0 0 1px rgba(91, 76, 240, .08); font-size: 14.5px; line-height: 1.6; animation: asomar .5s .9s cubic-bezier(.2, .8, .3, 1.2) backwards; }
+html:has(.cookies) { scroll-padding-bottom: 230px; } /* que no tape lo que se recorre con el teclado */
+.cookies::before { content: ''; grid-area: galleta; width: 54px; height: 54px; background: url('./2019/galleta.svg') center / contain no-repeat; }
+.cookies button { justify-self: start; padding: 8px 24px; border: 0; border-radius: 99px; background: var(--boton); color: #fff; font: 500 14px/22px Poppins, 'Segoe UI', Helvetica, Arial, sans-serif; cursor: pointer; }
+.cookies button:focus-visible { border-radius: 99px; }
+@keyframes asomar { from { opacity: 0; transform: translateY(60px); } }
+
+/* Los dibujos de los proyectos entran de costado a medida que se baja */
+@supports (animation-timeline: view()) {
+  @media screen and (prefers-reduced-motion: no-preference) and (min-width: 861px) {
+    .fila__dibujo { --desde: -70px; animation: entrar both ease-out; animation-timeline: view(); animation-range: entry 10% entry 80%; }
+    .fila:nth-of-type(even) .fila__dibujo { --desde: 70px; }
+  }
+}
+@keyframes entrar { from { opacity: 0; transform: translateX(var(--desde)); } }
+
+@media (max-width: 1080px) {
+  .cartel h1 { font-size: 54px; }
+  .hago { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 860px) {
+  .pagina { grid-template-columns: var(--lado) minmax(0, 1fr) var(--lado); }
+  h2 { font-size: 34px; }
+  .menu { top: 18px; gap: 0; }
+  .menu::before { width: 46px; height: 42px; font-size: 14px; }
+  .menu a { padding: 8px 9px; font-size: 14px; }
+  .menu a:last-of-type { margin-left: 4px; padding-inline: 16px; }
+  .cartel__texto { grid-area: 1 / 2; padding: 104px 0 0; }
+  .caja--datos { grid-area: 2 / 2; padding-bottom: 20px; }
+  .pagina::before { grid-area: 3 / 1 / 4 / 4; width: 112%; height: 104%; margin: 0 0 0 6%; }
+  .cartel__teclas, .pagina::after, .cartel::after { grid-area: 3 / 2; margin-top: 0; }
+  .cartel__teclas { max-width: 560px; justify-self: center; }
+  #perfil { display: block; padding-block: 56px 32px; }
+  #perfil::before { display: block; max-width: 400px; margin: 0 auto 28px; }
+  .perfil { margin-top: 12px; font-size: 17px; }
+  .lateral .caja:first-child { grid-template-columns: 1fr; gap: 16px; padding: 28px 12px; text-align: center; }
+  .numeros tr:first-child { border: 0; }
+  .fila, .fila:nth-of-type(even) { min-height: 0; padding: 0; }
+  .fila + .fila { margin-top: 72px; }
+  .fila__dibujo, .fila:nth-of-type(even) .fila__dibujo { position: relative; inset: auto; height: 370px; margin: 8px 0 24px; }
+  .fila__dibujo::before { max-width: 400px; }
+  .fila__dibujo .dibujo { max-width: 372px; }
+  .fila:nth-of-type(n) .fila__dibujo--apps { height: 430px; }
+  #stack, #formacion { grid-column: 2; }
+  #stack { padding: 80px 0 0; }
+  #formacion { padding: 64px 0 80px; }
+  #contacto { padding-bottom: 40px; }
+  #contacto::after { position: static; display: block; width: 100%; max-width: 380px; height: 380px; margin: 30px auto 0; }
+  .pie { flex-direction: column; }
+  /* La ficha de la época ocupa ese lugar: el cartel espera a que se cierre */
+  .cookies { left: 16px; bottom: 90px; }
+  [data-ficha] .cookies { display: none; }
+}
+@media (max-width: 560px) {
+  .menu { justify-content: space-between; }
+  .menu::before { display: none; }
+  .menu a, .menu a:last-of-type { margin: 0; padding: 8px 3px; background: none; box-shadow: none; font-size: 13px; }
+  .cartel__texto { padding-top: 84px; }
+  .cartel h1 { font-size: clamp(38px, 12.4vw, 54px); }
+  .lateral .caja:first-child { padding-inline: 4px; }
+  .numeros tr { padding: 0 8px; }
+  .numeros th { font-size: 44px; }
+  .numeros td { font-size: 13.5px; line-height: 1.5; }
+  .hago { grid-template-columns: 1fr; gap: 18px; }
+  .hago > div { padding: 26px 24px; }
+  .fila:nth-of-type(n) .fila__dibujo:not(.fila__dibujo--apps) { height: 290px; }
+  #contacto tr { display: block; }
+}
+@media (max-width: 370px) {
+  .menu { left: 14px; right: 14px; }
+  .menu a, .menu a:last-of-type { padding: 8px 2px; font-size: 11.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+@media print { .cookies { display: none; } }

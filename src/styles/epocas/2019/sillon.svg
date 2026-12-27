@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 400" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <!-- Mancha de fondo y piso -->
+  <path d="M70 92C122 18 236 34 304 40c86 8 142 68 128 160-12 82-60 138-170 146C140 356 52 340 26 262 8 206 34 142 70 92z" fill="#eceaff"/>
+  <path d="M22 372h416" stroke="#c9c4ff" stroke-width="5"/>
+  <!-- La planta que estaba en todos los dibujos -->
+  <path d="M392 330C388 262 398 214 420 168" stroke="#12957d" stroke-width="6"/>
+  <path d="M420 172c-30-22-32-62-6-92 26 24 30 64 6 92z" fill="#23c4a7"/>
+  <path d="M396 262c-36-2-56-28-54-66 36 2 58 28 54 66z" fill="#12957d"/>
+  <path d="M398 282c4-34 26-52 58-48-4 34-26 52-58 48z" fill="#5fdcc4"/>
+  <path d="M362 318h62l-9 48c-1 4-3 6-7 6h-30c-4 0-6-2-7-6z" fill="#ff6b6b"/>
+  <!-- Puf -->
+  <path d="M60 356c-26-62 4-134 74-136 74-2 116 40 130 104 4 22 2 34-2 40-3 6-8 8-16 8H86c-14 0-21-6-26-16z" fill="#ff8f83"/>
+  <path d="M96 246c-26 26-32 66-18 104" stroke="#ff6b6b" stroke-width="7"/>
+  <!-- Pierna de atrás -->
+  <path d="M190 292C250 236 286 224 306 240c16 14 8 60 4 104" stroke="#232064" stroke-width="40"/>
+  <path d="M289 346h42c10 6 30 8 34 17 2 5-1 9-6 9h-64c-4 0-6-2-6-6z" fill="#ffc84a"/>
+  <!-- Cuerpo -->
+  <path d="M138 126c-34 14-30 70 2 158 4 12 12 18 26 18h44c12 0 17-8 16-20-6-64-10-128-46-152-12-8-28-10-42-4z" fill="#5b4cf0"/>
+  <!-- Pierna de adelante, cruzada -->
+  <path d="M186 296C262 300 330 246 340 268c8 20-26 50-54 72" stroke="#34309a" stroke-width="42"/>
+  <path d="M272 321l28 37v8c0 4-2 6-6 6h-74c-6 0-7-6-3-9 26-8 44-18 55-42z" fill="#ffd98a"/>
+  <!-- Notebook -->
+  <path d="M232 232h84" stroke="#1c1b4b" stroke-width="9"/>
+  <path d="M312 230l28-76c2-5 6-8 11-8h2c5 0 7 4 5 9l-27 70c-2 5-5 7-10 7z" fill="#1c1b4b"/>
+  <circle cx="334" cy="190" r="7" fill="#fff"/>
+  <!-- Brazo que escribe -->
+  <path d="M184 152C222 196 214 222 262 220" stroke="#7a6dff" stroke-width="29"/>
+  <circle cx="270" cy="219" r="13" fill="#7f9bff"/>
+  <!-- Cuello, cabeza y pelo -->
+  <path d="M156 104v28" stroke="#5b7cf5" stroke-width="20"/>
+  <circle cx="160" cy="84" r="24" fill="#7f9bff"/>
+  <path d="M136 92c-16-40 18-54 40-44 18 2 18 22 8 26-14 0-28 0-32 6-4 8-8 12-16 12z" fill="#232064"/>
+  <!-- Lo que sale de la pantalla -->
+  <path d="M236 74h70c8 0 13 5 13 13v28c0 8-5 13-13 13h-46l-18 16v-16h-6c-8 0-13-5-13-13V87c0-8 5-13 13-13z" fill="#fff"/>
+  <path d="M255 90l-11 11 11 11M287 90l11 11-11 11M276 86l-10 30" stroke="#5b4cf0" stroke-width="5"/>
+</svg>
