@@ -1,9 +1,13 @@
 // Todo el contenido sale de acá: el sitio (index.astro) y el CV en PDF para RRHH (cv.astro).
+
+// Los de abajo, los MVPs y los otros en los que colaboré. Va en "En números" y al pie de la grilla de proyectos.
+const totalProyectos = '+10';
+
 export const cv = {
   nombre: 'Matías Ganino',
   iniciales: 'MG',
   roles: ['Desarrollador Full Stack', 'Analista DBA', 'QA Tester'],
-  bajada: 'Construyo y mantengo sistemas web y móviles en producción, del modelo de datos al deploy.',
+  bajada: 'Construyo y pongo en producción sistemas web y móviles, del modelo de datos al deploy.',
   estado: 'Disponible', // Al lado del nombre en el recuadro de contacto del sitio, como en el MSN
   disponibilidad: 'Abierto a nuevas oportunidades',
   ubicacion: 'CABA, Argentina',
@@ -14,36 +18,40 @@ export const cv = {
   pdf: 'CV-Matias-Ganino.pdf',
 
   perfil:
-    'Desarrollador Full Stack con 4 años de experiencia en la UNSAM, construyendo y manteniendo sistemas web y móviles ' +
-    'en producción para la Municipalidad de General San Martín y la propia universidad. Trabajo con Java, ' +
-    'Spring Boot, Angular, React Native, Go y PostgreSQL, y me especializo en modernizar sistemas legados.',
+    'Hago sistemas web y apps móviles de punta a punta para la UNSAM y la Municipalidad de General San Martín, y también ' +
+    'como freelance: turnos, programas sociales, empleo y salud. Trabajo con Java, Spring Boot, Angular, React Native, ' +
+    'Go y PostgreSQL, y me especializo en modernizar sistemas legados sin perder datos ni funcionalidad. En 2025 sumé ' +
+    'una diplomatura en Seguridad de la Información.',
 
+  totalProyectos,
+  // unidad: opcional, va en chico al lado del número. Los habitantes son del Censo 2022 (INDEC).
   stats: [
-    { valor: 4, sufijo: '', label: 'años como desarrollador' },
-    { valor: 6, sufijo: '', label: 'sistemas en producción' },
-    { valor: 2, sufijo: '', label: 'apps móviles publicadas' },
+    { valor: totalProyectos, label: 'sistemas, apps y MVPs' },
+    { valor: '2', label: 'apps móviles publicadas' },
+    { valor: '450', unidad: 'mil', label: 'habitantes en el municipio para el que desarrollo' },
   ],
 
   // En el sitio no se muestra (se quitó a pedido); va en el CV en PDF, que es lo que lee RRHH.
+  // La primera es la actual: en el PDF lleva adentro los proyectos que no son freelance, y al final sus items.
   experiencia: [
     {
       rol: 'Desarrollador Full Stack · Analista DBA · QA Tester',
       lugar: 'Universidad Nacional de San Martín (UNSAM)',
       periodo: '2022 — Actualidad',
+      resumen:
+        'Sistemas web, apps móviles y MVPs para la universidad y para la Municipalidad de General San Martín, ' +
+        'un municipio de 450 mil habitantes.',
       items: [
-        'Desarrollo full stack de aplicaciones web y móviles para la universidad y la Municipalidad de General San Martín.',
-        'Migración de sistemas legados en JSF / PrimeFaces a Spring Boot + Angular (Turnero Municipal y Destinatarios de Programas).',
-        'Desarrollo de dos apps móviles publicadas: CogniGym (Google Play y App Store) y ePill (Google Play).',
-        'Mantenimiento correctivo y evolutivo de sistemas en producción.',
-        'Optimización de bases de datos y análisis de rendimiento (PostgreSQL, SQL).',
-        'Pruebas funcionales y de regresión (QA), con metodologías ágiles, GitHub y JIRA.',
+        'Otros MVPs y colaboración en más proyectos de la UNSAM, en simultáneo con estos.',
+        'Optimización de consultas y análisis de rendimiento en PostgreSQL.',
+        'Mantenimiento correctivo y evolutivo, con pruebas funcionales y de regresión antes de cada versión.',
       ],
     },
     {
-      rol: 'Operador de Datos (temporal)',
+      rol: 'Operador de Datos (temporal, en elecciones nacionales)',
       lugar: 'Randstad',
       periodo: '2019 — 2023',
-      items: ['Carga y verificación de datos en sistemas de procesamiento de votos para elecciones nacionales.'],
+      items: ['Carga y verificación de datos en sistemas de procesamiento de votos.'],
     },
     {
       rol: 'Optimizador de Procesos · Atención al Cliente',
@@ -137,10 +145,10 @@ export const cv = {
       descripcion:
         'Sistema de turnos del municipio: backoffice donde cada sede atiende su cola por puesto, y formulario público donde los vecinos sacan y anulan turnos.',
       hice: [
-        'Migración en curso del backoffice a una nueva versión en Spring Boot + Angular, sobre la misma base de datos.',
-        'Migración del formulario público a React + Go, con los mismos mails y constancias que el anterior.',
-        'Mantenimiento correctivo y evolutivo del sistema actual (JSF + PrimeFaces) y de su formulario público.',
+        'Migración del backoffice de JSF + PrimeFaces a Spring Boot + Angular, sobre la misma base de datos y con el sistema en uso.',
+        'Nuevo formulario público en React + Go, con los mismos mails y constancias que el anterior.',
         'Notificaciones por mail y SMS, informes de atención y auditoría.',
+        'Mejoras y soporte del sistema en producción.',
       ],
       stack: ['Java', 'Spring Boot', 'Angular', 'React', 'Go', 'JSF', 'PrimeFaces', 'PostgreSQL'],
     },
@@ -154,20 +162,19 @@ export const cv = {
       descripcion:
         'Sistema de los programas sociales del municipio: los vecinos se inscriben desde un formulario público y el backoffice gestiona destinatarios, beneficios, sedes y presupuesto.',
       hice: [
-        'Migración en curso del backoffice a una nueva versión en Spring Boot + Angular.',
-        'Mantenimiento correctivo y evolutivo del backoffice actual en JSF + PrimeFaces.',
-        'Mantenimiento del formulario público de inscripción (Apache Wicket): datos personales, domicilio georreferenciado y adjuntos.',
+        'Migración del backoffice de JSF + PrimeFaces a Spring Boot + Angular.',
         'Preinscripciones desde el formulario, importaciones masivas, reportes y auditoría.',
+        'Mejoras y soporte del sistema en producción y de su formulario público (Apache Wicket), con domicilio georreferenciado y adjuntos.',
       ],
       stack: ['Java', 'Spring Boot', 'Angular', 'JSF', 'PrimeFaces', 'Apache Wicket', 'PostgreSQL'],
     },
   ],
 
+  // periodo: el año en que lo terminaste
   formacion: [
     { titulo: 'Licenciatura en Desarrollo de Software', lugar: 'Universidad Nacional de San Martín', periodo: 'En curso' },
     { titulo: 'Diplomatura en Seguridad de la Información', lugar: 'Universidad Nacional de San Martín', periodo: '2025' },
-    { titulo: 'Tecnicatura Universitaria en Programación Informática', lugar: 'Universidad Nacional de San Martín', periodo: '2019 — 2024' },
-    { titulo: 'Bachillerato en Economía y Administración', lugar: 'Instituto Parroquial Nuestra Señora de la Unidad', periodo: '2013 — 2017' },
+    { titulo: 'Tecnicatura Universitaria en Programación Informática', lugar: 'Universidad Nacional de San Martín', periodo: '2024' },
   ],
 
   // En el sitio cada una es un botoncito de 88 x 31; el diseño de cada botón está en botones.js y botones.css.
@@ -183,16 +190,9 @@ export const cv = {
 
   // dibujo: ícono de src/data/dibujos.js
   especialidades: [
-    { titulo: 'Full stack', dibujo: 'ventana', texto: 'Del modelo de datos al frontend y el deploy, en web y en móvil.' },
+    { titulo: 'Full stack', dibujo: 'ventana', texto: 'Del modelo de datos al deploy, en web y en móvil: desde un MVP hasta el sistema en producción.' },
     { titulo: 'Bases de datos', dibujo: 'cilindro', texto: 'Optimización de consultas y análisis de rendimiento en PostgreSQL y MySQL.' },
     { titulo: 'Calidad (QA)', dibujo: 'vaquita', texto: 'Pruebas funcionales y de regresión antes de cada versión.' },
     { titulo: 'Modernización', dibujo: 'disquete', texto: 'Migración de sistemas legados a tecnologías actuales, sin perder datos ni funcionalidad.' },
-  ],
-
-  competencias: [
-    'Trabajo en equipo y comunicación efectiva',
-    'Trabajo bajo presión',
-    'Organización de múltiples proyectos en simultáneo',
-    'Proactividad y adaptabilidad',
   ],
 };

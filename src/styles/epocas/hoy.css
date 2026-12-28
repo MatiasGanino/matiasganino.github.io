@@ -108,11 +108,11 @@ h2 { font-size: 15px; font-weight: 500; line-height: 24px; letter-spacing: -.01e
 .perfil { margin-top: 14px; font-size: 27px; font-weight: 500; line-height: 1.38; letter-spacing: -.028em; text-wrap: pretty; }
 .perfil s { color: var(--suave); }
 .lateral .caja:first-child { grid-column: span 2; display: flex; flex-direction: column; }
-.numeros { display: block; margin: auto 0; }
-.numeros tbody { display: grid; gap: 4px; }
-.numeros tr { display: flex; align-items: center; gap: 18px; }
+.numeros { display: block; margin: auto 0; padding-top: 14px; }
+.numeros tbody { display: grid; gap: 12px; }
+.numeros tr { display: block; }
 .numeros th, .numeros td { display: block; }
-.numeros th { min-width: 52px; padding: 0; background: var(--titulo); -webkit-background-clip: text; background-clip: text; background-size: 180%; color: transparent; font-size: 82px; font-weight: 600; line-height: 1; letter-spacing: -.06em; text-align: left; }
+.numeros th { padding: 0; background: var(--titulo); -webkit-background-clip: text; background-clip: text; background-size: 180%; color: transparent; font-size: 60px; font-weight: 600; line-height: 1; letter-spacing: -.06em; text-align: left; }
 .numeros td { padding: 0; color: var(--suave); line-height: 1.35; }
 
 /* Los títulos de las secciones que ocupan todo el ancho */
@@ -221,7 +221,7 @@ h2 { font-size: 15px; font-weight: 500; line-height: 24px; letter-spacing: -.01e
 }
 @media (max-width: 1000px) {
   #perfil, .lateral .caja:first-child { grid-column: 1 / -1; }
-  .numeros { margin: 14px 0 0; }
+  .numeros { margin: 0; }
   .numeros tbody { grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .hago, .grilla { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fila { grid-column: auto; }
@@ -243,8 +243,9 @@ h2 { font-size: 15px; font-weight: 500; line-height: 24px; letter-spacing: -.01e
   .cartel__teclas { height: 220px; margin: 0; }
   #perfil, .lateral .caja, #formacion { padding: 24px 22px; border-radius: 24px; }
   .perfil { font-size: 21px; line-height: 1.42; }
-  .numeros th { font-size: 60px; }
-  .numeros tr { display: block; }
+  .numeros tbody { grid-template-columns: 1fr; gap: 10px; }
+  .numeros tr { display: flex; align-items: center; gap: 16px; }
+  .numeros th { flex: none; width: 142px; font-size: 56px; }
   .numeros td { font-size: 14px; }
   .hago, .grilla { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .hago > div { display: grid; grid-template-columns: 48px 1fr; gap: 0 16px; padding: 20px; }

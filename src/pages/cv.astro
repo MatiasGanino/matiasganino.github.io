@@ -11,6 +11,11 @@ const contacto = [
   { texto: sinProtocolo(cv.linkedin), href: cv.linkedin },
   { texto: sinProtocolo(cv.web), href: cv.web },
 ].filter(Boolean);
+
+// Los proyectos del trabajo van adentro del puesto; los freelance, en su sección
+const [actual, ...anteriores] = cv.experiencia;
+const delTrabajo = cv.proyectos.filter((p) => !p.freelance);
+const freelance = cv.proyectos.filter((p) => p.freelance);
 ---
 
 <!doctype html>
@@ -55,8 +60,8 @@ const contacto = [
       header { padding-bottom: 4mm; border-bottom: 2px solid var(--navy); }
       h1 { font-size: 24pt; line-height: 1.1; letter-spacing: -0.02em; color: var(--navy); font-weight: 700; }
       .roles { margin-top: 1mm; font-size: 11pt; font-weight: 500; }
-      .contacto { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 0 3mm; color: var(--muted); font-size: 8.6pt; }
-      .contacto span:not(:last-child)::after { content: '·'; margin-left: 3mm; }
+      .contacto { margin-top: 2mm; display: flex; flex-wrap: wrap; gap: 0 1.8mm; color: var(--muted); font-size: 8.4pt; }
+      .contacto span:not(:last-child)::after { content: '·'; margin-left: 1.8mm; }
 
       section { margin-top: 5mm; }
       /* Sin letter-spacing: algunos lectores de PDF (ATS) parten las palabras espaciadas */
@@ -70,9 +75,13 @@ const contacto = [
         border-bottom: 1px solid var(--line);
         break-after: avoid;
       }
-      .item { break-inside: avoid; }
+      .item, .proyecto { break-inside: avoid; }
+      .item--largo { break-inside: auto; }
       .item + .item { margin-top: 3mm; }
+      .proyecto { margin-top: 2.6mm; }
       h3 { font-size: 10pt; font-weight: 600; }
+      h4 { margin: 0; font-size: 9.4pt; font-weight: 600; color: var(--navy); }
+      h4 span { color: var(--muted); font-size: 8.8pt; font-weight: 400; }
       .item p { margin-top: 0.6mm; }
       /* Lugar y fecha en la línea de abajo del título: así el ATS las lee juntas, en orden */
       .item .meta { margin-top: 0.3mm; color: var(--muted); font-size: 8.8pt; }
@@ -101,7 +110,7 @@ const contacto = [
     <main class="page">
       <header>
         <h1>{cv.nombre}</h1>
-        <p class="roles">{cv.roles.join(' | ')}</p>
+        <p class="roles">{cv.roles[0]}</p>
         <p class="contacto">
           {contacto.map((c) => (typeof c === 'string' ? <span>{c}</span> : <span><a href={c.href}>{c.texto}</a></span>))}
         </p>
@@ -122,28 +131,40 @@ const contacto = [
 
       <section>
         <h2>Experiencia laboral</h2>
-        {cv.experiencia.map((e) => (
-          <div class="item">
-            <h3>{e.rol}</h3>
-            <p class="meta">{e.lugar} · <span class="fecha">{e.periodo}</span></p>
-            <ul>{e.items.map((it) => <li>{it}</li>)}</ul>
+        <div class="item item--largo">
+          <h3>{actual.rol}</h3>
+          <p class="meta">{actual.lugar} · <span class="fecha">{actual.periodo}</span></p>
+          <p>{actual.resumen}</p>
+          {delTrabajo.map((p) => (
+            <div class="proyecto">
+              <h4>{p.nombre} <span>· {p.cliente}</span></h4>
+              <p>{p.descripcion}</p>
+              {/* Los dos primeros "hice" de cada proyecto: con todos, el CV pasa de 2 páginas */}
+              <ul>{p.hice.slice(0, 2).map((h) => <li>{h}</li>)}</ul>
+              <p class="tec"><b>Tecnologías:</b> {p.stack.join(', ')}</p>
+            </div>
+          ))}
+          <div class="proyecto">
+            <h4>Además</h4>
+            <ul>{actual.items.map((it) => <li>{it}</li>)}</ul>
           </div>
-        ))}
+        </div>
       </section>
 
-      <section>
-        <h2>Proyectos destacados</h2>
-        {cv.proyectos.map((p) => (
-          <div class="item">
-            <h3>{p.nombre}</h3>
-            <p class="meta">{p.cliente}{p.freelance && ' · Freelance'}{p.url && <> · <a href={p.url}>{sinProtocolo(p.url)}</a></>}</p>
-            <p>{p.descripcion}</p>
-            {/* Los dos primeros "hice" de cada proyecto: con todos, el CV pasa a 3 páginas */}
-            <ul>{p.hice.slice(0, 2).map((h) => <li>{h}</li>)}</ul>
-            <p class="tec"><b>Tecnologías:</b> {p.stack.join(', ')}</p>
-          </div>
-        ))}
-      </section>
+      {freelance.length > 0 && (
+        <section>
+          <h2>Trabajo freelance</h2>
+          {freelance.map((p) => (
+            <div class="item">
+              <h3>{p.nombre}</h3>
+              <p class="meta">{p.cliente}{p.url && <> · <a href={p.url}>{sinProtocolo(p.url)}</a></>}</p>
+              <p>{p.descripcion}</p>
+              <ul>{p.hice.slice(0, 2).map((h) => <li>{h}</li>)}</ul>
+              <p class="tec"><b>Tecnologías:</b> {p.stack.join(', ')}</p>
+            </div>
+          ))}
+        </section>
+      )}
 
       <section>
         <h2>Formación académica</h2>
@@ -165,8 +186,14 @@ const contacto = [
       )}
 
       <section>
-        <h2>Competencias</h2>
-        <p>{cv.competencias.join(' · ')}</p>
+        <h2>Experiencia anterior</h2>
+        {anteriores.map((e) => (
+          <div class="item">
+            <h3>{e.rol}</h3>
+            <p class="meta">{e.lugar} · <span class="fecha">{e.periodo}</span></p>
+            <ul>{e.items.map((it) => <li>{it}</li>)}</ul>
+          </div>
+        ))}
       </section>
     </main>
   </body>

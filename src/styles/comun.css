@@ -4,6 +4,8 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 [hidden] { display: none !important; }
 /* :where() no suma especificidad: cada época puede cambiarlo sin pelear */
 :where(.dibujo) { display: inline-flex; }
+:where(.numeros th) { white-space: nowrap; }
+:where(.numeros small) { font-size: .42em; letter-spacing: 0; }
 
 /* Sin JavaScript no va lo que no podría funcionar; sin WebGL, tampoco las teclas */
 html:not(.js) :is(.js-theme, .js-todos, .js-copy, .cartel__teclas), .cartel__teclas.is-off { display: none; }

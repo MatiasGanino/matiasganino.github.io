@@ -35,11 +35,13 @@ Todo el texto del CV está en [`src/data/cv.js`](src/data/cv.js). De ahí salen 
 - **Dibujos**: están en [`src/data/dibujos.js`](src/data/dibujos.js), píxel por píxel, como grillas de letras. Cada proyecto y cada especialidad elige el suyo con `dibujo`. Desde 2007 se usa su silueta: un dibujo nuevo necesita también la suya en [`siluetas.css`](src/styles/siluetas.css) y [`siluetas-linea.css`](src/styles/siluetas-linea.css).
 - **Botoncitos de tecnologías** (1997 y 2004): una tecnología nueva en `stack` sale con un botón gris. Para darle estilo propio, se agrega en [`src/data/botones.js`](src/data/botones.js) y en [`src/styles/botones.css`](src/styles/botones.css).
 - **Estado**: el "Disponible" al lado del nombre es `estado`, en `cv.js`.
+- **En números**: son los `stats`. El total de proyectos (`totalProyectos`) también aparece al pie de la grilla.
 
 ## CV en PDF
 
 [`src/pages/cv.astro`](src/pages/cv.astro) es una versión simple del CV, pensada para RRHH y para que la lean bien los ATS.
-`npm run pdf` la imprime a `dist/CV-Matias-Ganino.pdf` con Chrome o Edge en modo headless. El deploy lo hace solo, y el sitio lo enlaza en "Descargar CV".
+Los proyectos van adentro del trabajo actual, que es el primero de `experiencia`; los que tienen `freelance` van en una sección aparte.
+`npm run pdf` la imprime a `dist/CV-Matias-Ganino.pdf` con Chrome o Edge en modo headless, y avisa si pasa de 2 páginas. El deploy lo hace solo, y el sitio lo enlaza en "Descargar CV".
 
 ## Imagen de vista previa
 

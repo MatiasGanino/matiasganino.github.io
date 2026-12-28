@@ -177,7 +177,7 @@ const personaLd = {
                   </details>
                 ))}
                 <p class="grilla__pie">
-                  <span>{cv.proyectos.length} proyectos</span>
+                  <span>Mostrando {cv.proyectos.length} de {cv.totalProyectos} proyectos</span>
                   <button class="textual js-todos" type="button">abrir todos</button>
                 </p>
               </div>
@@ -188,7 +188,7 @@ const personaLd = {
             <section class="caja">
               <h2>En números</h2>
               <table class="numeros">
-                <tbody>{cv.stats.map((s) => <tr><th scope="row">{s.valor}{s.sufijo}</th><td>{s.label}</td></tr>)}</tbody>
+                <tbody>{cv.stats.map((s) => <tr><th scope="row">{s.valor}{s.unidad && <small> {s.unidad}</small>}</th><td>{s.label}</td></tr>)}</tbody>
               </table>
             </section>
             <section class="caja" id="stack">

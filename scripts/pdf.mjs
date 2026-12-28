@@ -1,6 +1,6 @@
 // Imprime dist/cv/index.html a PDF con Chrome o Edge en modo headless.
 // Se corre después de `npm run build`; en GitHub Actions usa el Chrome que trae el runner.
-import { existsSync, statSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -55,4 +55,8 @@ if (status !== 0 || !existsSync(output) || statSync(output).size === 0) {
   console.error(`Falló la generación del PDF con ${navegador}.`);
   process.exit(1);
 }
-console.log(`PDF generado: ${output}`);
+
+// Más de 2 páginas es demasiado para un CV: en el deploy sale como aviso
+const paginas = readFileSync(output, 'latin1').match(/\/Type \/Page\b/g)?.length;
+console.log(`PDF generado: ${output} (${paginas} páginas)`);
+if (paginas > 2) console.log(`${process.env.GITHUB_ACTIONS ? '::warning::' : 'Ojo: '}el CV en PDF pasó de 2 páginas.`);

@@ -150,6 +150,7 @@ h2 {
 
 .numeros { border-spacing: 0; font-size: 12px; line-height: 1.35; }
 .numeros th { padding: 2px 10px 4px 0; color: var(--titulo); font: bold 24px/1 Georgia, serif; }
+.numeros small { font-size: 12px; }
 .numeros td { padding: 2px 0; }
 
 /* ---------- Quién soy / Qué hago ---------- */

@@ -23,6 +23,7 @@ tr { display: list-item; margin: .2em 0 .2em 40px; }
 th { display: inline; }
 th::after { content: ' '; }
 .ficha th::after { content: ': '; }
+.numeros small { font-size: 1em; }
 
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }

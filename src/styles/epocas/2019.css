@@ -86,7 +86,7 @@ h2 { color: var(--tinta); font-size: 42px; font-weight: 700; line-height: 1.2; l
 .numeros th, .numeros td { display: block; padding: 0; }
 .numeros th { color: var(--violeta); font-size: 64px; font-weight: 700; line-height: 1.1; letter-spacing: -.03em; }
 .numeros tr:nth-child(2) th { color: #e24a4e; }
-.numeros tr:nth-child(3) th { color: #0f8a74; }
+.numeros tr:nth-child(3) th { color: #0c7a66; }
 
 /* ---------- Qué hago: cuatro tarjetas sobre una onda ---------- */
 #especialidades { --recorte: var(--onda) top / 100% 90px no-repeat, linear-gradient(#000, #000) 0 89px / 100% calc(100% - 178px) no-repeat, var(--onda-abajo) bottom / 100% 90px no-repeat; order: 1; padding-block: 128px 140px; background: var(--nieve); -webkit-mask: var(--recorte); mask: var(--recorte); }
@@ -239,7 +239,7 @@ html:has(.cookies) { scroll-padding-bottom: 230px; } /* que no tape lo que se re
   .cartel h1 { font-size: clamp(38px, 12.4vw, 54px); }
   .lateral .caja:first-child { padding-inline: 4px; }
   .numeros tr { padding: 0 8px; }
-  .numeros th { font-size: 44px; }
+  .numeros th { font-size: 34px; }
   .numeros td { font-size: 13.5px; line-height: 1.5; }
   .hago { grid-template-columns: 1fr; gap: 18px; }
   .hago > div { padding: 26px 24px; }
@@ -249,6 +249,7 @@ html:has(.cookies) { scroll-padding-bottom: 230px; } /* que no tape lo que se re
 @media (max-width: 370px) {
   .menu { left: 14px; right: 14px; }
   .menu a, .menu a:last-of-type { padding: 8px 2px; font-size: 11.5px; }
+  .numeros th { font-size: 27px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

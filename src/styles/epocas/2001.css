@@ -110,6 +110,7 @@ section + section, .lateral, .abajo > section { margin-top: 30px; }
 .numeros tr { display: block; padding: 9px 12px 11px; border: 1px solid #35485c; background: #131c2680; }
 .numeros th, .numeros td { display: block; padding: 0; text-align: left; font-size: 11px; line-height: 1.4; }
 .numeros th { color: var(--naranja); font: 28px/1.3 var(--tecno); }
+.numeros small { font: 11px Verdana, 'DejaVu Sans', sans-serif; }
 .caja h3 { margin: 12px 0 5px; color: var(--tenue); font: var(--pixel); }
 .b88s { display: flex; flex-wrap: wrap; gap: 4px; }
 .b88 { padding: 2px 8px 3px; border: 1px solid #4b627b; background: #263647; color: #dbe6f1; font-size: 11px; }
