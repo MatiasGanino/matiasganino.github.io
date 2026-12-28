@@ -48,7 +48,8 @@ section { scroll-margin-top: 20px; }
 .cartel h1 { width: min-content; font: 64px/.86 var(--script); color: #fbeccd; text-shadow: 0 -1px 0 rgba(25, 10, 0, .9), 0 1px 0 rgba(255, 210, 150, .25); }
 .cartel__roles { width: 236px; margin-top: 15px; padding: 7px 0; border: solid rgba(246, 227, 192, .5); border-width: 1px 0; font-size: 12.5px; line-height: 1.4; font-weight: bold; text-wrap: balance; }
 .cartel__bajada { width: 224px; margin-top: 8px; font-size: 12.5px; line-height: 1.42; font-style: italic; text-wrap: balance; }
-.cartel__teclas { position: absolute; right: -60px; top: 0; width: 660px; height: 384px; }
+/* Se asoman 60px por la derecha, pero nunca más allá del borde de la ventana */
+.cartel__teclas { position: absolute; right: max(-60px, (100% - 100vw) / 2 + 9px); top: 0; width: 660px; height: 384px; }
 
 /* ---------- La cinta: pasa por encima de la hoja y se dobla por atrás ---------- */
 .menu {
