@@ -24,11 +24,10 @@ export const cv = {
     'una diplomatura en Seguridad de la Información.',
 
   totalProyectos,
-  // unidad: opcional, va en chico al lado del número. Los habitantes son del Censo 2022 (INDEC).
   stats: [
     { valor: totalProyectos, label: 'sistemas, apps y MVPs' },
     { valor: '2', label: 'apps móviles publicadas' },
-    { valor: '450', unidad: 'mil', label: 'habitantes en el municipio para el que desarrollo' },
+    { valor: '4', label: 'rubros: salud, empleo, gestión pública y gastronomía' },
   ],
 
   // En el sitio no se muestra (se quitó a pedido); va en el CV en PDF, que es lo que lee RRHH.
@@ -38,9 +37,7 @@ export const cv = {
       rol: 'Desarrollador Full Stack · Analista DBA · QA Tester',
       lugar: 'Universidad Nacional de San Martín (UNSAM)',
       periodo: '2022 — Actualidad',
-      resumen:
-        'Sistemas web, apps móviles y MVPs para la universidad y para la Municipalidad de General San Martín, ' +
-        'un municipio de 450 mil habitantes.',
+      resumen: 'Sistemas web, apps móviles y MVPs para la universidad y para la Municipalidad de General San Martín.',
       items: [
         'Otros MVPs y colaboración en más proyectos de la UNSAM, en simultáneo con estos.',
         'Optimización de consultas y análisis de rendimiento en PostgreSQL.',

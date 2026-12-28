@@ -239,7 +239,7 @@ html:has(.cookies) { scroll-padding-bottom: 230px; } /* que no tape lo que se re
   .cartel h1 { font-size: clamp(38px, 12.4vw, 54px); }
   .lateral .caja:first-child { padding-inline: 4px; }
   .numeros tr { padding: 0 8px; }
-  .numeros th { font-size: 34px; }
+  .numeros th { font-size: 44px; }
   .numeros td { font-size: 13.5px; line-height: 1.5; }
   .hago { grid-template-columns: 1fr; gap: 18px; }
   .hago > div { padding: 26px 24px; }
@@ -249,7 +249,8 @@ html:has(.cookies) { scroll-padding-bottom: 230px; } /* que no tape lo que se re
 @media (max-width: 370px) {
   .menu { left: 14px; right: 14px; }
   .menu a, .menu a:last-of-type { padding: 8px 2px; font-size: 11.5px; }
-  .numeros th { font-size: 27px; }
+  .numeros tr { padding: 0 4px; }
+  .numeros td { font-size: 12.5px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

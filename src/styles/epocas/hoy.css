@@ -245,7 +245,7 @@ h2 { font-size: 15px; font-weight: 500; line-height: 24px; letter-spacing: -.01e
   .perfil { font-size: 21px; line-height: 1.42; }
   .numeros tbody { grid-template-columns: 1fr; gap: 10px; }
   .numeros tr { display: flex; align-items: center; gap: 16px; }
-  .numeros th { flex: none; width: 142px; font-size: 56px; }
+  .numeros th { flex: none; width: 104px; font-size: 60px; }
   .numeros td { font-size: 14px; }
   .hago, .grilla { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .hago > div { display: grid; grid-template-columns: 48px 1fr; gap: 0 16px; padding: 20px; }
